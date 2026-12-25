@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mam's Ladies Wear — Hathwa Market, Patna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:wght@500;700&family=Merriweather:wght@400;700&family=Montserrat:wght@500;700;800&family=Oswald:wght@500;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700;800&family=Raleway:wght@500;700&family=Roboto+Slab:wght@500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #d81b9c;
@@ -11,9 +14,11 @@
       --whatsapp: #25D366;
       --bg-color: #f7f8fa;
       --card-bg: #ffffff;
+      --dash-bg: #ffffff;
+      --dash-header: #d81b9c;
       --text-main: #222222;
       --text-muted: #666666;
-      --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-family: 'Poppins', system-ui, -apple-system, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,12 +28,27 @@
       background-color: var(--bg-color);
       color: var(--text-main);
       padding-bottom: 70px;
-      transition: background-color 0.3s ease;
+      transition: background-color 0.3s ease, font-family 0.2s ease;
     }
 
+    button, input, select, textarea {
+      font-family: var(--font-family);
+    }
+
+    /* Banner */
+    .promo-banner {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Header */
     header {
       background: #ffffff;
-      padding: 14px 16px;
+      padding: 12px 16px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.06);
       position: sticky;
       top: 0;
@@ -38,7 +58,7 @@
     .brand-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
     }
 
@@ -46,16 +66,32 @@
       font-size: 20px;
       font-weight: 800;
       color: var(--primary);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       cursor: pointer;
       user-select: none;
+      line-height: 1.2;
     }
 
     .brand-address {
       font-size: 11px;
       color: var(--text-muted);
-      margin-top: 2px;
-      letter-spacing: 0.3px;
+      margin-top: 3px;
+      letter-spacing: 0.2px;
+    }
+
+    .top-loc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      background: #e8f5e9;
+      color: #0f7b40;
+      border: 1px solid #a5d6a7;
+      border-radius: 16px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
     }
 
     .cart-btn {
@@ -63,7 +99,7 @@
       color: var(--primary);
       border: 1.5px solid var(--primary);
       border-radius: 24px;
-      padding: 6px 14px;
+      padding: 6px 13px;
       font-weight: 700;
       font-size: 13px;
       display: flex;
@@ -71,6 +107,7 @@
       gap: 6px;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .cart-badge {
@@ -81,7 +118,7 @@
       font-size: 12px;
     }
 
-    .search-box { margin-top: 12px; }
+    .search-box { margin-top: 10px; }
 
     .search-box input {
       width: 100%;
@@ -91,20 +128,11 @@
       background: #f4f5f7;
       font-size: 13px;
       outline: none;
-      font-family: inherit;
     }
 
     .search-box input:focus { border-color: var(--primary); background: #fff; }
 
-    .promo-banner {
-      background: linear-gradient(90deg, var(--primary), #ff4fb8);
-      color: #fff;
-      text-align: center;
-      padding: 8px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
+    /* Categories */
     .categories {
       display: flex;
       gap: 8px;
@@ -135,6 +163,7 @@
       border-color: var(--primary);
     }
 
+    /* Product Grid */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -166,6 +195,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      cursor: pointer;
     }
 
     .slider-arrow {
@@ -175,11 +205,11 @@
       background: rgba(0,0,0,0.45);
       color: #fff;
       border: none;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 16px;
     }
     .slider-arrow.prev { left: 8px; }
     .slider-arrow.next { right: 8px; }
@@ -203,7 +233,7 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(216, 27, 156, 0.9);
+      background: var(--primary);
       color: #fff;
       text-decoration: none;
       border-radius: 20px;
@@ -232,6 +262,7 @@
       font-weight: 700;
       margin: 4px 0 8px;
       color: var(--text-main);
+      cursor: pointer;
     }
 
     .price-row {
@@ -274,6 +305,7 @@
       cursor: pointer;
     }
 
+    /* Footer */
     footer {
       background: #fff;
       margin-top: 24px;
@@ -314,15 +346,16 @@
       cursor: pointer;
     }
 
+    /* Modals */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.55);
+      background: rgba(0,0,0,0.58);
       z-index: 200;
       justify-content: center;
       align-items: center;
-      padding: 14px;
+      padding: 12px;
     }
 
     .modal-overlay.open { display: flex; }
@@ -330,11 +363,34 @@
     .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 460px;
-      max-height: 90vh;
+      max-width: 470px;
+      max-height: 92vh;
       overflow-y: auto;
       border-radius: 14px;
       padding: 18px;
+    }
+
+    .dash-box {
+      background: var(--dash-bg);
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dash-top {
+      background: var(--dash-header);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dash-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      max-height: calc(92vh - 58px);
     }
 
     .modal-header {
@@ -347,24 +403,26 @@
     }
 
     .close-btn {
-      background: #f0f0f0;
+      background: rgba(255,255,255,0.25);
+      color: inherit;
       border: none;
       width: 30px;
       height: 30px;
       border-radius: 50%;
       font-size: 16px;
       cursor: pointer;
+      font-weight: 700;
     }
 
     .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #444; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #333; }
     .form-group input, .form-group select {
       width: 100%;
       padding: 9px 10px;
       border: 1px solid #ccc;
       border-radius: 8px;
       font-size: 13px;
-      font-family: inherit;
+      background: #fff;
     }
 
     .btn-primary {
@@ -375,36 +433,42 @@
       padding: 11px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
     }
 
-    .cart-item {
+    .section-card {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-card h4 {
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: 14.5px;
+    }
+
+    .cart-item, .admin-prod-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       padding: 8px 0;
       border-bottom: 1px solid #eee;
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     .analytics-box {
       background: #f4f6f9;
       padding: 10px 12px;
       border-radius: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       font-size: 13px;
       display: flex;
       justify-content: space-between;
-    }
-
-    .admin-prod-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid #eee;
-      font-size: 13px;
     }
 
     .btn-del {
@@ -416,6 +480,58 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .cat-tag {
+      background: #f1f3f5;
+      border: 1px solid #ddd;
+      border-radius: 16px;
+      padding: 4px 10px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-tag button {
+      background: none;
+      border: none;
+      color: #c62828;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .color-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 12px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+
+    .quick-view-img {
+      width: 100%;
+      border-radius: 10px;
+      max-height: 60vh;
+      object-fit: cover;
+      margin-bottom: 10px;
     }
   </style>
 </head>
@@ -430,13 +546,16 @@
       <div onclick="handleBrandTap()">
         <div class="brand-title">MAM'S LADIES WEAR</div>
         <div class="brand-address">HATHWA MARKET, BARIPATH ROAD, PATNA - 800004</div>
+        <a class="top-loc-btn" id="topMapLink" href="https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004" target="_blank" onclick="event.stopPropagation()">
+          📍 Shop Live Location (Map)
+        </a>
       </div>
       <button class="cart-btn" onclick="openCart()">
         🛒 CART <span class="cart-badge" id="cartCount">0</span>
       </button>
     </div>
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="SEARCH LEHENGA, SAREE, SHARARA, COTTON SUIT..." oninput="renderProducts()" />
+      <input type="text" id="searchInput" placeholder="SEARCH LEHENGA, SAREE, SHARARA, GOWN, SUIT..." oninput="renderProducts()" />
     </div>
   </header>
 
@@ -452,17 +571,33 @@
       <a class="bg-fb" href="https://facebook.com" target="_blank">Facebook</a>
       <a class="bg-pin" href="https://pinterest.com" target="_blank">Pinterest</a>
       <a class="bg-yt" href="https://youtube.com/@mamsladieswear" target="_blank">YouTube</a>
-      <a class="bg-map" href="https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004" target="_blank">📍 Live Location</a>
+      <a class="bg-map" id="footerMapLink" href="https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004" target="_blank">📍 Live Location</a>
     </div>
     <button class="owner-trigger" onclick="openPinModal()">Owner Login</button>
   </footer>
+
+  <!-- Quick View Modal (Tracks Dress Opens) -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="qvTitle" style="font-size:15px;">Dress Details</h3>
+        <button class="close-btn" style="background:#f0f0f0; color:#222;" onclick="closeModal('quickViewModal')">✕</button>
+      </div>
+      <img id="qvImg" class="quick-view-img" src="" alt="" />
+      <div id="qvPrice" style="font-size:18px; font-weight:800; margin-bottom:12px;"></div>
+      <div class="card-actions">
+        <button class="btn-cart" id="qvCartBtn">+ CART</button>
+        <button class="btn-wa" id="qvWaBtn">WHATSAPP</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Cart Modal -->
   <div class="modal-overlay" id="cartModal">
     <div class="modal-box">
       <div class="modal-header">
         <h3>Your Shopping Cart</h3>
-        <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
+        <button class="close-btn" style="background:#f0f0f0; color:#222;" onclick="closeModal('cartModal')">✕</button>
       </div>
       <div id="cartItems"></div>
       <div style="font-weight:800; font-size:16px; margin:14px 0; display:flex; justify-content:space-between;">
@@ -480,103 +615,170 @@
     <div class="modal-box" style="max-width:340px;">
       <div class="modal-header">
         <h3>Owner Access Only</h3>
-        <button class="close-btn" onclick="closeModal('pinModal')">✕</button>
+        <button class="close-btn" style="background:#f0f0f0; color:#222;" onclick="closeModal('pinModal')">✕</button>
       </div>
       <div class="form-group">
         <label>Enter Owner PIN (Default: 1234)</label>
         <input type="password" id="pinInput" placeholder="Enter PIN" inputmode="numeric" />
       </div>
-      <button class="btn-primary" onclick="verifyPin()">Unlock Admin Panel</button>
+      <button class="btn-primary" onclick="verifyPin()">Unlock Dashboard</button>
     </div>
   </div>
 
   <!-- Owner Admin Panel Modal -->
   <div class="modal-overlay" id="adminModal">
-    <div class="modal-box">
-      <div class="modal-header">
+    <div class="modal-box dash-box">
+      <div class="dash-top">
         <h3>Owner Dashboard</h3>
         <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
       </div>
 
-      <div class="analytics-box">
-        <span>👁️ Total Page Views:</span>
-        <strong id="viewCountDisplay">0</strong>
-      </div>
-
-      <h4 style="margin-bottom:10px; color:var(--primary);">+ Add New Product</h4>
-      <div class="form-group">
-        <label>Product Name</label>
-        <input type="text" id="pName" placeholder="e.g. Banarasi Silk Bridal Saree" />
-      </div>
-      <div class="form-group">
-        <label>Category</label>
-        <select id="pCat">
-          <option>Bridal Lehenga</option>
-          <option>Bridal Saree</option>
-          <option>Salwar Suit</option>
-          <option>Cotton Suit</option>
-          <option>Indo-Western</option>
-          <option>Sharara / Gharara</option>
-        </select>
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <div class="form-group">
-          <label>Selling Price (₹)</label>
-          <input type="number" id="pPrice" placeholder="3299" />
+      <div class="dash-body">
+        <!-- Analytics -->
+        <div class="section-card">
+          <h4>📊 Views &amp; Dress Report (This Device)</h4>
+          <div class="analytics-box">
+            <span>👁️ Total Page Views:</span>
+            <strong id="viewCountDisplay">0</strong>
+          </div>
+          <div id="dressStatsList" style="font-size:12.5px; color:#444;"></div>
         </div>
-        <div class="form-group">
-          <label>MRP (₹)</label>
-          <input type="number" id="pMrp" placeholder="4599" />
+
+        <!-- Add / Manage Categories -->
+        <div class="section-card">
+          <h4>📂 Add / Manage Categories</h4>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="newCatInput" placeholder="e.g. Pakistani Suit, Party Gown" style="flex:1; padding:9px; border:1px solid #ccc; border-radius:8px; font-size:13px;" />
+            <button class="btn-primary" style="width:auto; padding:9px 14px;" onclick="addCategory()">+ Add</button>
+          </div>
+          <div class="cat-tag-list" id="adminCatList"></div>
+        </div>
+
+        <!-- Add Product -->
+        <div class="section-card">
+          <h4>👗 + Add New Product</h4>
+          <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="pName" placeholder="e.g. Banarasi Silk Bridal Saree" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="pCat"></select>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label>Selling Price (₹)</label>
+              <input type="number" id="pPrice" placeholder="3299" />
+            </div>
+            <div class="form-group">
+              <label>MRP (₹)</label>
+              <input type="number" id="pMrp" placeholder="4599" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Upload Photos (Upper, Lower, Dupatta — Multiple allowed)</label>
+            <input type="file" id="pImages" accept="image/*" multiple />
+          </div>
+          <div class="form-group">
+            <label>Live Video Link (Optional — YouTube / Instagram Reel)</label>
+            <input type="url" id="pVideo" placeholder="https://..." />
+          </div>
+          <button class="btn-primary" onclick="addProduct()">Save &amp; Publish Product</button>
+        </div>
+
+        <!-- Customize Fonts & Colors -->
+        <div class="section-card">
+          <h4>🎨 Fonts, Dashboard &amp; Shop Colors</h4>
+
+          <div class="form-group">
+            <label>Font Style (10+ Fonts)</label>
+            <select id="editFont" onchange="previewLiveStyle()">
+              <option value="'Poppins', sans-serif">Poppins (Modern Clean)</option>
+              <option value="'Playfair Display', serif">Playfair Display (Royal Boutique)</option>
+              <option value="'Cinzel', serif">Cinzel (Luxury Bridal)</option>
+              <option value="'Montserrat', sans-serif">Montserrat (Bold Fashion)</option>
+              <option value="'Lora', serif">Lora (Elegant Serif)</option>
+              <option value="'Raleway', sans-serif">Raleway (Stylish Thin)</option>
+              <option value="'Roboto Slab', serif">Roboto Slab (Strong Classic)</option>
+              <option value="'Merriweather', serif">Merriweather (Book Serif)</option>
+              <option value="'Oswald', sans-serif">Oswald (Tall Magazine)</option>
+              <option value="'Tiro Devanagari Hindi', serif">Devanagari / Hindi Style</option>
+              <option value="Georgia, serif">Georgia (Classic)</option>
+              <option value="'Trebuchet MS', sans-serif">Trebuchet (Casual)</option>
+            </select>
+          </div>
+
+          <label style="font-size:12px; font-weight:700; color:#333;">Quick Dashboard &amp; Theme Presets:</label>
+          <div class="color-presets">
+            <div class="swatch" style="background:#d81b9c;" title="Pink" onclick="applyPreset('#d81b9c','#f7f8fa','#ffffff','#d81b9c')"></div>
+            <div class="swatch" style="background:#8e24aa;" title="Royal Purple" onclick="applyPreset('#8e24aa','#f6f0fa','#f9f3fc','#6a1b9a')"></div>
+            <div class="swatch" style="background:#b71c1c;" title="Bridal Maroon" onclick="applyPreset('#b71c1c','#fdf5f5','#fff8f8','#8e0000')"></div>
+            <div class="swatch" style="background:#00695c;" title="Emerald Green" onclick="applyPreset('#00695c','#f0f8f7','#f2fbfa','#004d40')"></div>
+            <div class="swatch" style="background:#1565c0;" title="Royal Blue" onclick="applyPreset('#1565c0','#f0f5fc','#f3f8ff','#0d47a1')"></div>
+            <div class="swatch" style="background:#c77700;" title="Golden" onclick="applyPreset('#c77700','#fdf9f0','#fffcf2','#9c5c00')"></div>
+            <div class="swatch" style="background:#263238;" title="Dark Slate" onclick="applyPreset('#263238','#eceff1','#e3e8eb','#1c2529')"></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label>Shop Theme Color</label>
+              <input type="color" id="editPrimaryColor" value="#d81b9c" style="height:40px; padding:2px;" oninput="previewLiveStyle()" />
+            </div>
+            <div class="form-group">
+              <label>Page Background</label>
+              <input type="color" id="editBgColor" value="#f7f8fa" style="height:40px; padding:2px;" oninput="previewLiveStyle()" />
+            </div>
+            <div class="form-group">
+              <label>Dashboard Header Color</label>
+              <input type="color" id="editDashHeader" value="#d81b9c" style="height:40px; padding:2px;" oninput="previewLiveStyle()" />
+            </div>
+            <div class="form-group">
+              <label>Dashboard Background</label>
+              <input type="color" id="editDashBg" value="#ffffff" style="height:40px; padding:2px;" oninput="previewLiveStyle()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Top Banner Text</label>
+            <input type="text" id="editBanner" />
+          </div>
+          <div class="form-group">
+            <label>Shop Google Maps Link</label>
+            <input type="url" id="editMapLink" placeholder="https://maps.google.com/..." />
+          </div>
+          <div class="form-group">
+            <label>Change Owner PIN</label>
+            <input type="password" id="newPin" placeholder="Leave blank to keep current PIN" inputmode="numeric" />
+          </div>
+          <button class="btn-primary" onclick="saveSettings()">Save All Settings</button>
+        </div>
+
+        <!-- Manage Products -->
+        <div class="section-card">
+          <h4>🗑️ Manage Products</h4>
+          <div id="adminProductList"></div>
         </div>
       </div>
-      <div class="form-group">
-        <label>Upload Photos (Upper, Lower, Dupatta — Multiple allowed)</label>
-        <input type="file" id="pImages" accept="image/*" multiple />
-      </div>
-      <div class="form-group">
-        <label>Live Video Link (Optional — YouTube/Instagram Reel)</label>
-        <input type="url" id="pVideo" placeholder="https://..." />
-      </div>
-      <button class="btn-primary" onclick="addProduct()">Save &amp; Publish Product</button>
-
-      <hr style="margin:18px 0; border:none; border-top:1px solid #eee;" />
-
-      <h4 style="margin-bottom:10px; color:var(--primary);">Customize Shop Look</h4>
-      <div class="form-group">
-        <label>Banner Text</label>
-        <input type="text" id="editBanner" />
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <div class="form-group">
-          <label>Background Color</label>
-          <input type="color" id="editBgColor" value="#f7f8fa" style="height:40px; padding:2px;" />
-        </div>
-        <div class="form-group">
-          <label>Font Style</label>
-          <select id="editFont">
-            <option value="'Segoe UI', system-ui, sans-serif">Modern Clean</option>
-            <option value="Georgia, serif">Royal Serif</option>
-            <option value="'Trebuchet MS', sans-serif">Stylish Sans</option>
-            <option value="'Courier New', monospace">Classic Type</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Change Owner PIN</label>
-        <input type="password" id="newPin" placeholder="Leave blank to keep current PIN" inputmode="numeric" />
-      </div>
-      <button class="btn-primary" onclick="saveSettings()">Save Appearance &amp; PIN</button>
-
-      <hr style="margin:18px 0; border:none; border-top:1px solid #eee;" />
-
-      <h4 style="margin-bottom:8px; color:var(--primary);">Manage Products</h4>
-      <div id="adminProductList"></div>
     </div>
   </div>
 
   <script>
     const WA_NUMBER = "919835851396";
-    const CATEGORIES = ["All", "Bridal Lehenga", "Bridal Saree", "Salwar Suit", "Cotton Suit", "Indo-Western", "Sharara / Gharara"];
+
+    const DEFAULT_CATEGORIES = [
+      "Bridal Lehenga",
+      "Bridal Saree",
+      "Salwar Suit",
+      "Cotton Suit",
+      "Indo-Western",
+      "Sharara / Gharara",
+      "Gown",
+      "Peplum",
+      "Crop-Top Lehenga",
+      "Ready-to-Wear Saree",
+      "Kurti-Pant Set",
+      "Unstitched Suit"
+    ];
 
     const DEFAULT_PRODUCTS = [
       {
@@ -586,6 +788,8 @@
         price: 3299,
         mrp: 4599,
         likes: 542,
+        views: 0,
+        waClicks: 0,
         video: "",
         images: ["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Banarasi+Silk+Bridal+Saree"]
       },
@@ -596,6 +800,8 @@
         price: 6499,
         mrp: 8999,
         likes: 618,
+        views: 0,
+        waClicks: 0,
         video: "",
         images: ["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Bridal+Lehenga"]
       },
@@ -606,19 +812,33 @@
         price: 2499,
         mrp: 3499,
         likes: 527,
+        views: 0,
+        waClicks: 0,
         video: "",
         images: ["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Sharara+Set"]
       }
     ];
 
+    let categories = JSON.parse(localStorage.getItem("mlw_categories")) || DEFAULT_CATEGORIES;
     let products = JSON.parse(localStorage.getItem("mlw_products")) || DEFAULT_PRODUCTS;
     let cart = JSON.parse(localStorage.getItem("mlw_cart")) || [];
     let settings = JSON.parse(localStorage.getItem("mlw_settings")) || {
+      primary: "#d81b9c",
       bgColor: "#f7f8fa",
-      font: "'Segoe UI', system-ui, sans-serif",
+      dashHeader: "#d81b9c",
+      dashBg: "#ffffff",
+      font: "'Poppins', sans-serif",
       banner: "New Bridal & Festive Collection Available | Order Directly on WhatsApp: 9835851396",
+      mapLink: "https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004",
       pin: "1234"
     };
+
+    // Ensure new fields exist for returning users
+    if (!settings.primary) settings.primary = "#d81b9c";
+    if (!settings.dashHeader) settings.dashHeader = settings.primary;
+    if (!settings.dashBg) settings.dashBg = "#ffffff";
+    if (!settings.mapLink) settings.mapLink = "https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004";
+
     let activeCat = "All";
     let sliderIndex = {};
 
@@ -626,15 +846,37 @@
     localStorage.setItem("mlw_views", views);
 
     function applySettings() {
+      document.documentElement.style.setProperty("--primary", settings.primary);
       document.documentElement.style.setProperty("--bg-color", settings.bgColor);
+      document.documentElement.style.setProperty("--dash-header", settings.dashHeader);
+      document.documentElement.style.setProperty("--dash-bg", settings.dashBg);
       document.documentElement.style.setProperty("--font-family", settings.font);
       document.getElementById("promoBanner").textContent = settings.banner;
+      document.getElementById("topMapLink").href = settings.mapLink;
+      document.getElementById("footerMapLink").href = settings.mapLink;
+    }
+
+    function previewLiveStyle() {
+      document.documentElement.style.setProperty("--primary", document.getElementById("editPrimaryColor").value);
+      document.documentElement.style.setProperty("--bg-color", document.getElementById("editBgColor").value);
+      document.documentElement.style.setProperty("--dash-header", document.getElementById("editDashHeader").value);
+      document.documentElement.style.setProperty("--dash-bg", document.getElementById("editDashBg").value);
+      document.documentElement.style.setProperty("--font-family", document.getElementById("editFont").value);
+    }
+
+    function applyPreset(primary, bg, dashBg, dashHeader) {
+      document.getElementById("editPrimaryColor").value = primary;
+      document.getElementById("editBgColor").value = bg;
+      document.getElementById("editDashBg").value = dashBg;
+      document.getElementById("editDashHeader").value = dashHeader;
+      previewLiveStyle();
     }
 
     function renderCategories() {
       const bar = document.getElementById("categoryBar");
-      bar.innerHTML = CATEGORIES.map(c =>
-        `<button class="cat-pill ${c === activeCat ? 'active' : ''}" onclick="selectCat('${c}')">${c}</button>`
+      const allCats = ["All", ...categories];
+      bar.innerHTML = allCats.map(c =>
+        `<button class="cat-pill ${c === activeCat ? 'active' : ''}" onclick="selectCat('${c.replace(/'/g, "\'")}')">${c}</button>`
       ).join("");
     }
 
@@ -665,7 +907,7 @@
         return `
           <div class="product-card">
             <div class="img-slider">
-              <img src="${imgs[idx % imgs.length]}" alt="${p.name}" />
+              <img src="${imgs[idx % imgs.length]}" alt="${p.name}" onclick="openQuickView(${p.id})" />
               ${p.video ? `<a class="video-badge" href="${p.video}" target="_blank">▶ Live Video</a>` : ""}
               <button class="like-badge" onclick="likeProduct(${p.id})">❤️ ${p.likes}</button>
               ${imgs.length > 1 ? `
@@ -675,7 +917,7 @@
             </div>
             <div class="card-body">
               <div class="prod-cat">${p.cat}</div>
-              <div class="prod-title">${p.name}</div>
+              <div class="prod-title" onclick="openQuickView(${p.id})">${p.name}</div>
               <div class="price-row">
                 <span class="price-now">₹${p.price}</span>
                 ${p.mrp > p.price ? `<span class="price-mrp">₹${p.mrp}</span>` : ""}
@@ -689,6 +931,22 @@
           </div>
         `;
       }).join("");
+    }
+
+    function openQuickView(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      p.views = (p.views || 0) + 1;
+      localStorage.setItem("mlw_products", JSON.stringify(products));
+
+      const idx = sliderIndex[id] || 0;
+      const imgs = p.images && p.images.length ? p.images : ["https://via.placeholder.com/600x750?text=No+Image"];
+      document.getElementById("qvTitle").textContent = p.name;
+      document.getElementById("qvImg").src = imgs[idx % imgs.length];
+      document.getElementById("qvPrice").textContent = "₹" + p.price + (p.mrp > p.price ? " (MRP ₹" + p.mrp + ")" : "");
+      document.getElementById("qvCartBtn").onclick = () => { addToCart(p.id); closeModal("quickViewModal"); };
+      document.getElementById("qvWaBtn").onclick = () => { orderSingleWA(p.id); };
+      document.getElementById("quickViewModal").classList.add("open");
     }
 
     function slideImg(id, dir) {
@@ -753,6 +1011,8 @@
     function orderSingleWA(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
+      p.waClicks = (p.waClicks || 0) + 1;
+      localStorage.setItem("mlw_products", JSON.stringify(products));
       const msg = `Hello Mam's Ladies Wear, I want to order:%0A*${p.name}*%0ACategory: ${p.cat}%0APrice: ₹${p.price}`;
       window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank");
     }
@@ -795,11 +1055,66 @@
     function openAdmin() {
       document.getElementById("viewCountDisplay").textContent = views;
       document.getElementById("editBanner").value = settings.banner;
+      document.getElementById("editMapLink").value = settings.mapLink;
+      document.getElementById("editPrimaryColor").value = settings.primary;
       document.getElementById("editBgColor").value = settings.bgColor;
+      document.getElementById("editDashHeader").value = settings.dashHeader;
+      document.getElementById("editDashBg").value = settings.dashBg;
       document.getElementById("editFont").value = settings.font;
       document.getElementById("newPin").value = "";
+      renderAdminCategories();
       renderAdminList();
+      renderDressStats();
       document.getElementById("adminModal").classList.add("open");
+    }
+
+    function renderDressStats() {
+      const box = document.getElementById("dressStatsList");
+      box.innerHTML = products.map(p => `
+        <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dashed #eee;">
+          <span>${p.name}</span>
+          <span>👁️ ${p.views || 0} | 💬 ${p.waClicks || 0}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminCategories() {
+      const sel = document.getElementById("pCat");
+      sel.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join("");
+
+      const list = document.getElementById("adminCatList");
+      list.innerHTML = categories.map((c, idx) => `
+        <span class="cat-tag">
+          ${c}
+          <button onclick="deleteCategory(${idx})" title="Remove">×</button>
+        </span>
+      `).join("");
+    }
+
+    function addCategory() {
+      const input = document.getElementById("newCatInput");
+      const val = input.value.trim();
+      if (!val) return;
+      if (!categories.includes(val)) {
+        categories.push(val);
+        localStorage.setItem("mlw_categories", JSON.stringify(categories));
+        renderCategories();
+        renderAdminCategories();
+      }
+      input.value = "";
+    }
+
+    function deleteCategory(idx) {
+      if (categories.length <= 1) {
+        alert("Kam se kam 1 category rehna zaroori hai.");
+        return;
+      }
+      categories.splice(idx, 1);
+      localStorage.setItem("mlw_categories", JSON.stringify(categories));
+      activeCat = "All";
+      renderCategories();
+      renderAdminCategories();
+      renderProducts();
     }
 
     function renderAdminList() {
@@ -816,6 +1131,7 @@
       products = products.filter(p => p.id !== id);
       localStorage.setItem("mlw_products", JSON.stringify(products));
       renderAdminList();
+      renderDressStats();
       renderProducts();
     }
 
@@ -840,6 +1156,8 @@
           price,
           mrp,
           likes: 500 + Math.floor(Math.random() * 90),
+          views: 0,
+          waClicks: 0,
           video,
           images: imgs.length ? imgs : ["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=New+Arrival"]
         });
@@ -850,6 +1168,7 @@
         document.getElementById("pVideo").value = "";
         document.getElementById("pImages").value = "";
         renderAdminList();
+        renderDressStats();
         renderProducts();
         alert("Product added!");
       };
@@ -868,7 +1187,11 @@
 
     function saveSettings() {
       settings.banner = document.getElementById("editBanner").value.trim() || settings.banner;
+      settings.mapLink = document.getElementById("editMapLink").value.trim() || settings.mapLink;
+      settings.primary = document.getElementById("editPrimaryColor").value;
       settings.bgColor = document.getElementById("editBgColor").value;
+      settings.dashHeader = document.getElementById("editDashHeader").value;
+      settings.dashBg = document.getElementById("editDashBg").value;
       settings.font = document.getElementById("editFont").value;
       const np = document.getElementById("newPin").value.trim();
       if (np.length >= 4) settings.pin = np;
