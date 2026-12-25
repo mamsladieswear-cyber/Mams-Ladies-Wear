@@ -337,15 +337,6 @@
     .bg-yt { background: #FF0000; }
     .bg-map { background: #0F9D58; }
 
-    .owner-trigger {
-      margin-top: 14px;
-      font-size: 11px;
-      color: #bbb;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
     /* Modals */
     .modal-overlay {
       display: none;
@@ -573,10 +564,9 @@
       <a class="bg-yt" href="https://youtube.com/@mamsladieswear" target="_blank">YouTube</a>
       <a class="bg-map" id="footerMapLink" href="https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004" target="_blank">📍 Live Location</a>
     </div>
-    <button class="owner-trigger" onclick="openPinModal()">Owner Login</button>
   </footer>
 
-  <!-- Quick View Modal (Tracks Dress Opens) -->
+  <!-- Quick View Modal -->
   <div class="modal-overlay" id="quickViewModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -610,7 +600,7 @@
     </div>
   </div>
 
-  <!-- Owner PIN Modal -->
+  <!-- Owner PIN Modal (Secret 3-Tap Access Only) -->
   <div class="modal-overlay" id="pinModal">
     <div class="modal-box" style="max-width:340px;">
       <div class="modal-header">
@@ -618,8 +608,8 @@
         <button class="close-btn" style="background:#f0f0f0; color:#222;" onclick="closeModal('pinModal')">✕</button>
       </div>
       <div class="form-group">
-        <label>Enter Owner PIN (Default: 1234)</label>
-        <input type="password" id="pinInput" placeholder="Enter PIN" inputmode="numeric" />
+        <label>Enter 8-Digit Owner PIN</label>
+        <input type="password" id="pinInput" placeholder="8-digit PIN" inputmode="numeric" maxlength="8" />
       </div>
       <button class="btn-primary" onclick="verifyPin()">Unlock Dashboard</button>
     </div>
@@ -691,7 +681,7 @@
           <h4>🎨 Fonts, Dashboard &amp; Shop Colors</h4>
 
           <div class="form-group">
-            <label>Font Style (10+ Fonts)</label>
+            <label>Font Style (12 Fonts)</label>
             <select id="editFont" onchange="previewLiveStyle()">
               <option value="'Poppins', sans-serif">Poppins (Modern Clean)</option>
               <option value="'Playfair Display', serif">Playfair Display (Royal Boutique)</option>
@@ -746,11 +736,21 @@
             <label>Shop Google Maps Link</label>
             <input type="url" id="editMapLink" placeholder="https://maps.google.com/..." />
           </div>
+          <button class="btn-primary" onclick="saveSettings()">Save Appearance &amp; Shop Info</button>
+        </div>
+
+        <!-- Security: Change 8-Digit Owner PIN -->
+        <div class="section-card">
+          <h4>🔐 Change 8-Digit Login PIN</h4>
           <div class="form-group">
-            <label>Change Owner PIN</label>
-            <input type="password" id="newPin" placeholder="Leave blank to keep current PIN" inputmode="numeric" />
+            <label>New 8-Digit PIN (Sirf 8 numbers)</label>
+            <input type="password" id="newPin" placeholder="Enter new 8-digit PIN" inputmode="numeric" maxlength="8" />
           </div>
-          <button class="btn-primary" onclick="saveSettings()">Save All Settings</button>
+          <div class="form-group">
+            <label>Confirm New 8-Digit PIN</label>
+            <input type="password" id="confirmPin" placeholder="Re-enter new 8-digit PIN" inputmode="numeric" maxlength="8" />
+          </div>
+          <button class="btn-primary" onclick="changeOwnerPin()">Update 8-Digit PIN</button>
         </div>
 
         <!-- Manage Products -->
@@ -830,10 +830,11 @@
       font: "'Poppins', sans-serif",
       banner: "New Bridal & Festive Collection Available | Order Directly on WhatsApp: 9835851396",
       mapLink: "https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004",
-      pin: "1234"
+      pin: "12345678"
     };
 
-    // Ensure new fields exist for returning users
+    // Upgrade old 4-digit PIN to 8-digit default if needed
+    if (!settings.pin || settings.pin.length !== 8) settings.pin = "12345678";
     if (!settings.primary) settings.primary = "#d81b9c";
     if (!settings.dashHeader) settings.dashHeader = settings.primary;
     if (!settings.dashBg) settings.dashBg = "#ffffff";
@@ -1025,6 +1026,7 @@
       window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank");
     }
 
+    // Secret 3-Tap Owner Access
     let tapCount = 0, tapTimer;
     function handleBrandTap() {
       tapCount++;
@@ -1048,7 +1050,7 @@
         closeModal("pinModal");
         openAdmin();
       } else {
-        alert("Wrong PIN!");
+        alert("Wrong 8-Digit PIN!");
       }
     }
 
@@ -1062,6 +1064,7 @@
       document.getElementById("editDashBg").value = settings.dashBg;
       document.getElementById("editFont").value = settings.font;
       document.getElementById("newPin").value = "";
+      document.getElementById("confirmPin").value = "";
       renderAdminCategories();
       renderAdminList();
       renderDressStats();
@@ -1193,11 +1196,27 @@
       settings.dashHeader = document.getElementById("editDashHeader").value;
       settings.dashBg = document.getElementById("editDashBg").value;
       settings.font = document.getElementById("editFont").value;
-      const np = document.getElementById("newPin").value.trim();
-      if (np.length >= 4) settings.pin = np;
       localStorage.setItem("mlw_settings", JSON.stringify(settings));
       applySettings();
-      alert("Settings saved!");
+      alert("Appearance & Shop Info saved!");
+    }
+
+    function changeOwnerPin() {
+      const np = document.getElementById("newPin").value.trim();
+      const cp = document.getElementById("confirmPin").value.trim();
+      if (!/^\d{8}$/.test(np)) {
+        alert("PIN sirf 8 digits (numbers) ka hona chahiye!");
+        return;
+      }
+      if (np !== cp) {
+        alert("Dono PIN match nahi ho rahe, dobara check karein!");
+        return;
+      }
+      settings.pin = np;
+      localStorage.setItem("mlw_settings", JSON.stringify(settings));
+      document.getElementById("newPin").value = "";
+      document.getElementById("confirmPin").value = "";
+      alert("Aapka naya 8-Digit Login PIN save ho gaya hai!");
     }
 
     function closeModal(id) {
