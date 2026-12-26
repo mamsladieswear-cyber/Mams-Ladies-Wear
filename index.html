@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mam's Ladies Wear — Hathwa Market, Patna</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FMH2NSKMLV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FMH2NSKMLV');
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:wght@500;700&family=Merriweather:wght@400;700&family=Montserrat:wght@500;700;800&family=Oswald:wght@500;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700;800&family=Raleway:wght@500;700&family=Roboto+Slab:wght@500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -765,6 +775,12 @@
   <script>
     const WA_NUMBER = "919835851396";
 
+    function trackEvent(eventName, params) {
+      if (typeof gtag === 'function') {
+        gtag('event', eventName, params);
+      }
+    }
+
     const DEFAULT_CATEGORIES = [
       "Bridal Lehenga",
       "Bridal Saree",
@@ -833,7 +849,6 @@
       pin: "12345678"
     };
 
-    // Upgrade old 4-digit PIN to 8-digit default if needed
     if (!settings.pin || settings.pin.length !== 8) settings.pin = "12345678";
     if (!settings.primary) settings.primary = "#d81b9c";
     if (!settings.dashHeader) settings.dashHeader = settings.primary;
@@ -877,12 +892,13 @@
       const bar = document.getElementById("categoryBar");
       const allCats = ["All", ...categories];
       bar.innerHTML = allCats.map(c =>
-        `<button class="cat-pill ${c === activeCat ? 'active' : ''}" onclick="selectCat('${c.replace(/'/g, "\'")}')">${c}</button>`
+        `<button class="cat-pill ${c === activeCat ? 'active' : ''}" onclick="selectCat('${c.replace(/'/g, "\\'")}')">${c}</button>`
       ).join("");
     }
 
     function selectCat(cat) {
       activeCat = cat;
+      trackEvent('select_category', { category_name: cat });
       renderCategories();
       renderProducts();
     }
@@ -940,6 +956,12 @@
       p.views = (p.views || 0) + 1;
       localStorage.setItem("mlw_products", JSON.stringify(products));
 
+      trackEvent('view_item', {
+        currency: 'INR',
+        value: p.price,
+        items: [{ item_id: String(p.id), item_name: p.name, item_category: p.cat, price: p.price }]
+      });
+
       const idx = sliderIndex[id] || 0;
       const imgs = p.images && p.images.length ? p.images : ["https://via.placeholder.com/600x750?text=No+Image"];
       document.getElementById("qvTitle").textContent = p.name;
@@ -963,6 +985,7 @@
       if (p) {
         p.likes += 1;
         localStorage.setItem("mlw_products", JSON.stringify(products));
+        trackEvent('like_dress', { dress_name: p.name, category: p.cat });
         renderProducts();
       }
     }
@@ -974,6 +997,11 @@
       if (existing) existing.qty += 1;
       else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
       localStorage.setItem("mlw_cart", JSON.stringify(cart));
+      trackEvent('add_to_cart', {
+        currency: 'INR',
+        value: p.price,
+        items: [{ item_id: String(p.id), item_name: p.name, item_category: p.cat, price: p.price, quantity: 1 }]
+      });
       updateCartBadge();
     }
 
@@ -1014,6 +1042,7 @@
       if (!p) return;
       p.waClicks = (p.waClicks || 0) + 1;
       localStorage.setItem("mlw_products", JSON.stringify(products));
+      trackEvent('whatsapp_order_click', { dress_name: p.name, category: p.cat, price: p.price });
       const msg = `Hello Mam's Ladies Wear, I want to order:%0A*${p.name}*%0ACategory: ${p.cat}%0APrice: ₹${p.price}`;
       window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank");
     }
@@ -1022,6 +1051,7 @@
       if (!cart.length) return;
       let lines = cart.map(i => `• ${i.name} (Qty: ${i.qty}) - ₹${i.price * i.qty}`).join("%0A");
       const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      trackEvent('whatsapp_cart_checkout', { value: total, currency: 'INR', item_count: cart.length });
       const msg = `Hello Mam's Ladies Wear, I want to order:%0A${lines}%0A*Total: ₹${total}*`;
       window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank");
     }
