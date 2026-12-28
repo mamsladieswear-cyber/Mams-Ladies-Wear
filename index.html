@@ -358,7 +358,8 @@
     .cat-card-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #fdf6fa;
       display: block;
     }
 
@@ -420,12 +421,30 @@
       overflow: hidden;
     }
 
+    .img-slider {
+      touch-action: pan-y;
+    }
+
     .img-slider img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #f8f8fa;
       display: block;
       cursor: pointer;
+    }
+
+    .img-counter-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.62);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      pointer-events: none;
     }
 
     .slider-arrow {
@@ -866,12 +885,98 @@
       cursor: pointer;
     }
 
-    .quick-view-img {
+    .qv-viewer-wrap {
+      position: relative;
       width: 100%;
+      height: 62vh;
+      background: #f5f5f7;
       border-radius: 10px;
-      max-height: 60vh;
-      object-fit: cover;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin-bottom: 10px;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    .quick-view-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.2s ease;
+      transform-origin: center center;
+      cursor: zoom-in;
+    }
+
+    .qv-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .qv-arrow.prev { left: 8px; }
+    .qv-arrow.next { right: 8px; }
+
+    .qv-counter {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 14px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .qv-zoom-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .qv-zoom-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Floating Side Home Button */
+    .floating-home-btn {
+      position: fixed;
+      right: 14px;
+      bottom: 22px;
+      z-index: 150;
+      background: var(--primary);
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 30px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .install-step-box {
@@ -915,9 +1020,185 @@
       border: 2px solid var(--primary);
       flex-shrink: 0;
     }
+
+    /* Owner Mode Controls (Visible ONLY when Owner is logged in) */
+    .owner-mode-bar {
+      display: none;
+      background: #1b5e20;
+      color: #fff;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .owner-mode-bar.active {
+      display: flex;
+    }
+
+    .owner-bar-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-owner-sm {
+      background: #fff;
+      color: #1b5e20;
+      border: none;
+      border-radius: 16px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-owner-logout {
+      background: #c62828;
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .owner-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e0e0e0;
+    }
+
+    .btn-card-edit {
+      background: #e3f2fd;
+      color: #1565c0;
+      border: 1.5px solid #90caf9;
+      border-radius: 8px;
+      padding: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .btn-card-delete {
+      background: #ffebee;
+      color: #c62828;
+      border: 1.5px solid #ef9a9a;
+      border-radius: 8px;
+      padding: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .edit-photo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .edit-photo-item {
+      position: relative;
+      width: 68px;
+      height: 84px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1.5px solid #ddd;
+      background: #f5f5f5;
+    }
+
+    .edit-photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .edit-photo-del {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: rgba(198, 40, 40, 0.92);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 20px;
+      text-align: center;
+      padding: 0;
+    }
+
+    .admin-prod-thumb {
+      width: 44px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid #ddd;
+      flex-shrink: 0;
+    }
+
+
+    .admin-cat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fafafa;
+      border: 1px solid #e2e2e2;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .admin-cat-row:active {
+      background: var(--primary-light);
+    }
+
+    .admin-cat-count {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .admin-cat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eee;
+      gap: 8px;
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- Owner Mode Bar (Visible ONLY when logged in as Owner) -->
+  <div class="owner-mode-bar" id="ownerModeBar">
+    <span>🔓 Owner Mode Active</span>
+    <div class="owner-bar-btns">
+      <button class="btn-owner-sm" onclick="openAdmin()">⚙️ Dashboard</button>
+      <button class="btn-owner-logout" onclick="logoutOwner()">🔒 Logout</button>
+    </div>
+  </div>
 
   <!-- Topmost White Bar: Mam's LADIES WEAR in Blood Red -->
   <div class="top-brand-bar" onclick="handleBrandTap()">
@@ -1027,15 +1308,30 @@
     </div>
   </div>
 
-  <!-- Quick View Modal -->
+  <!-- Floating Side Home Button -->
+  <button class="floating-home-btn" id="floatingHomeBtn" onclick="goHome()" title="Home Page">
+    🏠 Home
+  </button>
+
+  <!-- Quick View Modal (Full Photo, Swipe/Slide & Zoom) -->
   <div class="modal-overlay" id="quickViewModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="qvTitle" style="font-size:15px;">Dress Details</h3>
+    <div class="modal-box" style="max-width:500px; padding:14px;">
+      <div class="modal-header" style="margin-bottom:10px;">
+        <h3 id="qvTitle" style="font-size:14.5px; line-height:1.3;">Dress Details</h3>
         <button class="close-btn" style="background:#f0f0f0; color:#222;" onclick="closeModal('quickViewModal')">✕</button>
       </div>
-      <img id="qvImg" class="quick-view-img" src="" alt="" />
-      <div id="qvPrice" style="font-size:18px; font-weight:800; margin-bottom:12px;"></div>
+      <div class="qv-viewer-wrap" id="qvViewerWrap">
+        <button class="qv-arrow prev" id="qvPrevBtn" onclick="qvSlide(-1)">‹</button>
+        <img id="qvImg" class="quick-view-img" src="" alt="" onclick="toggleQvZoom()" />
+        <button class="qv-arrow next" id="qvNextBtn" onclick="qvSlide(1)">›</button>
+        <div class="qv-counter" id="qvCounter">1 / 1</div>
+      </div>
+      <div class="qv-zoom-bar">
+        <button class="qv-zoom-btn" onclick="changeQvZoom(0.5)">🔍 Zoom +</button>
+        <button class="qv-zoom-btn" onclick="changeQvZoom(-0.5)">🔍 Zoom -</button>
+        <button class="qv-zoom-btn" onclick="resetQvZoom()">↺ Reset</button>
+      </div>
+      <div id="qvPrice" style="font-size:17px; font-weight:800; margin-bottom:10px; text-align:center;"></div>
       <div class="card-actions">
         <button class="btn-cart" id="qvCartBtn">+ CART</button>
         <button class="btn-wa" id="qvWaBtn">WHATSAPP</button>
@@ -1061,6 +1357,48 @@
     </div>
   </div>
 
+  <!-- Edit Product Modal (Owner Only) -->
+  <div class="modal-overlay" id="editProductModal" style="z-index: 300;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>✏️ Edit Product</h3>
+        <button class="close-btn" style="background:#f0f0f0; color:#222;" onclick="closeModal('editProductModal')">✕</button>
+      </div>
+      <input type="hidden" id="editProdId" />
+      <div class="form-group">
+        <label>Product Name</label>
+        <input type="text" id="editPName" placeholder="Product Name" />
+      </div>
+      <div class="form-group">
+        <label>Categories (Tick ☑️ karein)</label>
+        <div class="cat-checkbox-grid" id="editPCatCheckboxes"></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="form-group">
+          <label>Selling Price (₹)</label>
+          <input type="number" id="editPPrice" />
+        </div>
+        <div class="form-group">
+          <label>MRP (₹)</label>
+          <input type="number" id="editPMrp" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Current Photos (Hatane ke liye × dabayein)</label>
+        <div class="edit-photo-grid" id="editCurrentPhotos"></div>
+      </div>
+      <div class="form-group">
+        <label>Add / Replace Photos (Nayi photo select karein)</label>
+        <input type="file" id="editPNewImages" accept="image/*" multiple />
+      </div>
+      <div class="form-group">
+        <label>Live Video Link (Optional)</label>
+        <input type="url" id="editPVideo" placeholder="https://..." />
+      </div>
+      <button class="btn-primary" onclick="saveEditedProduct()">💾 Save Product Changes</button>
+    </div>
+  </div>
+
   <!-- Owner PIN Modal (Secret 3-Tap Access Only) -->
   <div class="modal-overlay" id="pinModal">
     <div class="modal-box" style="max-width:340px;">
@@ -1081,7 +1419,10 @@
     <div class="modal-box dash-box">
       <div class="dash-top">
         <h3>Owner Dashboard</h3>
-        <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn-owner-logout" onclick="logoutOwner()" style="padding:6px 12px; font-size:12px;">🔒 Logout</button>
+          <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
+        </div>
       </div>
 
       <div class="dash-body">
@@ -1452,7 +1793,7 @@
     }
 
     /*__MLW_DATA_START__*/
-    const DATA_VERSION = 9;
+    const DATA_VERSION = 12;
     const DEFAULT_CATEGORIES = [
       "Bridal Lehenga",
       "Bridal Saree",
@@ -1717,13 +2058,14 @@
         const catLabel = getProductCats(p).join(" • ");
         return `
           <div class="product-card">
-            <div class="img-slider">
+            <div class="img-slider" ontouchstart="cardTouchStart(event)" ontouchend="cardTouchEnd(event, ${p.id})">
               <img src="${imgs[idx % imgs.length]}" alt="${p.name}" onclick="openQuickView(${p.id})" />
               ${p.video ? `<a class="video-badge" href="${p.video}" target="_blank">▶ Live Video</a>` : ""}
               <button class="like-badge" onclick="likeProduct(${p.id})">❤️ ${p.likes}</button>
               ${imgs.length > 1 ? `
-                <button class="slider-arrow prev" onclick="slideImg(${p.id}, -1)">‹</button>
-                <button class="slider-arrow next" onclick="slideImg(${p.id}, 1)">›</button>
+                <button class="slider-arrow prev" onclick="event.stopPropagation(); slideImg(${p.id}, -1)">‹</button>
+                <button class="slider-arrow next" onclick="event.stopPropagation(); slideImg(${p.id}, 1)">›</button>
+                <div class="img-counter-badge">${(idx % imgs.length) + 1} / ${imgs.length}</div>
               ` : ""}
             </div>
             <div class="card-body">
@@ -1738,6 +2080,12 @@
                 <button class="btn-cart" onclick="addToCart(${p.id})">+ CART</button>
                 <button class="btn-wa" onclick="orderSingleWA(${p.id})">WHATSAPP</button>
               </div>
+              ${isOwnerLoggedIn ? `
+                <div class="owner-card-actions">
+                  <button class="btn-card-edit" onclick="openEditProduct(${p.id})">✏️ Edit</button>
+                  <button class="btn-card-delete" onclick="confirmDeleteProduct(${p.id})">🗑️ Delete</button>
+                </div>
+              ` : ""}
             </div>
           </div>
         `;
@@ -1745,6 +2093,88 @@
 
       main.innerHTML = `<div class="product-grid">${prodHtml}</div>`;
     }
+
+    // Floating Home Button function
+    function goHome() {
+      closeModal("quickViewModal");
+      closeModal("cartModal");
+      selectCat("All");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Touch swipe for product card slider
+    let cardTouchX = 0;
+    function cardTouchStart(e) {
+      if (e.touches && e.touches.length === 1) {
+        cardTouchX = e.touches[0].clientX;
+      }
+    }
+    function cardTouchEnd(e, id) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const diff = e.changedTouches[0].clientX - cardTouchX;
+      if (Math.abs(diff) > 40) {
+        slideImg(id, diff < 0 ? 1 : -1);
+      }
+    }
+
+    // Quick View State (Slide + Swipe + Zoom)
+    let qvProdId = null;
+    let qvImgIdx = 0;
+    let qvZoom = 1;
+    let qvTouchX = 0;
+
+    function renderQvImage() {
+      const p = products.find(x => x.id === qvProdId);
+      if (!p) return;
+      const imgs = p.images && p.images.length ? p.images : ["https://via.placeholder.com/600x750?text=No+Image"];
+      qvImgIdx = ((qvImgIdx % imgs.length) + imgs.length) % imgs.length;
+      const imgEl = document.getElementById("qvImg");
+      imgEl.src = imgs[qvImgIdx];
+      document.getElementById("qvCounter").textContent = (qvImgIdx + 1) + " / " + imgs.length;
+      document.getElementById("qvPrevBtn").style.display = imgs.length > 1 ? "block" : "none";
+      document.getElementById("qvNextBtn").style.display = imgs.length > 1 ? "block" : "none";
+      resetQvZoom();
+    }
+
+    function qvSlide(dir) {
+      qvImgIdx += dir;
+      renderQvImage();
+    }
+
+    function applyQvZoom() {
+      const imgEl = document.getElementById("qvImg");
+      imgEl.style.transform = "scale(" + qvZoom + ")";
+      imgEl.style.cursor = qvZoom > 1 ? "zoom-out" : "zoom-in";
+    }
+
+    function changeQvZoom(delta) {
+      qvZoom = Math.min(3.5, Math.max(1, +(qvZoom + delta).toFixed(1)));
+      applyQvZoom();
+    }
+
+    function resetQvZoom() {
+      qvZoom = 1;
+      applyQvZoom();
+    }
+
+    function toggleQvZoom() {
+      qvZoom = qvZoom > 1 ? 1 : 2;
+      applyQvZoom();
+    }
+
+    (function initQvSwipe() {
+      const wrap = document.getElementById("qvViewerWrap");
+      if (!wrap) return;
+      wrap.addEventListener("touchstart", (e) => {
+        if (qvZoom === 1 && e.touches.length === 1) qvTouchX = e.touches[0].clientX;
+      }, { passive: true });
+      wrap.addEventListener("touchend", (e) => {
+        if (qvZoom === 1 && e.changedTouches.length === 1) {
+          const diff = e.changedTouches[0].clientX - qvTouchX;
+          if (Math.abs(diff) > 45) qvSlide(diff < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
 
     function openQuickView(id) {
       const p = products.find(x => x.id === id);
@@ -1758,13 +2188,13 @@
         items: [{ item_id: String(p.id), item_name: p.name, item_category: getProductCats(p).join(", "), price: p.price }]
       });
 
-      const idx = sliderIndex[id] || 0;
-      const imgs = p.images && p.images.length ? p.images : ["https://via.placeholder.com/600x750?text=No+Image"];
+      qvProdId = id;
+      qvImgIdx = sliderIndex[id] || 0;
       document.getElementById("qvTitle").textContent = p.name;
-      document.getElementById("qvImg").src = imgs[idx % imgs.length];
       document.getElementById("qvPrice").textContent = "₹" + p.price + (p.mrp > p.price ? " (MRP ₹" + p.mrp + ")" : "");
       document.getElementById("qvCartBtn").onclick = () => { addToCart(p.id); closeModal("quickViewModal"); };
       document.getElementById("qvWaBtn").onclick = () => { orderSingleWA(p.id); };
+      renderQvImage();
       document.getElementById("quickViewModal").classList.add("open");
     }
 
@@ -1853,14 +2283,39 @@
       window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank");
     }
 
-    // Secret 3-Tap Owner Access
+    // Persistent Owner Login State (Stay Logged In until Logout)
+    let isOwnerLoggedIn = localStorage.getItem("mlw_owner_logged_in") === "1";
+
+    function updateOwnerUI() {
+      const bar = document.getElementById("ownerModeBar");
+      if (bar) {
+        if (isOwnerLoggedIn) bar.classList.add("active");
+        else bar.classList.remove("active");
+      }
+    }
+
+    function logoutOwner() {
+      isOwnerLoggedIn = false;
+      localStorage.removeItem("mlw_owner_logged_in");
+      closeModal("adminModal");
+      closeModal("editProductModal");
+      updateOwnerUI();
+      renderMainView();
+      alert("Aap Logout ho gaye hain. Dobara login karne ke liye 3-tap karke PIN dalein.");
+    }
+
+    // Secret 3-Tap Owner Access (Opens Dashboard directly if already logged in)
     let tapCount = 0, tapTimer;
     function handleBrandTap() {
       tapCount++;
       clearTimeout(tapTimer);
       if (tapCount >= 3) {
         tapCount = 0;
-        openPinModal();
+        if (isOwnerLoggedIn) {
+          openAdmin();
+        } else {
+          openPinModal();
+        }
       } else {
         tapTimer = setTimeout(() => { tapCount = 0; }, 600);
       }
@@ -1874,6 +2329,10 @@
     function verifyPin() {
       const entered = document.getElementById("pinInput").value.trim();
       if (entered === settings.pin) {
+        isOwnerLoggedIn = true;
+        localStorage.setItem("mlw_owner_logged_in", "1");
+        updateOwnerUI();
+        renderMainView();
         closeModal("pinModal");
         openAdmin();
       } else {
@@ -1897,6 +2356,7 @@
       if (settings.logo) {
         document.getElementById("dashLogoPreview").src = settings.logo;
       }
+      adminManageCat = null;
       renderAdminCategories();
       renderAdminList();
       renderDressStats();
@@ -1967,15 +2427,76 @@
       renderMainView();
     }
 
+    let adminManageCat = null;
+
+    function openAdminManageCat(cat) {
+      adminManageCat = cat;
+      renderAdminList();
+    }
+
     function renderAdminList() {
       const el = document.getElementById("adminProductList");
       const sorted = [...products].sort((a, b) => (b.id || 0) - (a.id || 0));
-      el.innerHTML = sorted.map(p => `
-        <div class="admin-prod-row">
-          <span><strong>${p.name}</strong> (₹${p.price})<br/><small style="color:#666;">${getProductCats(p).join(", ")}</small></span>
-          <button class="btn-del" onclick="deleteProduct(${p.id})">Delete</button>
+
+      // Step 1: Show Category List first (not all products dumped outside)
+      if (!adminManageCat) {
+        if (!categories.length) {
+          el.innerHTML = `<p style="font-size:12.5px; color:#777;">Koi category nahi hai.</p>`;
+          return;
+        }
+        el.innerHTML = `
+          <div style="font-size:12px; color:#666; margin-bottom:8px;">Kisi bhi category par click karke uske andar ke products Edit ya Delete karein:</div>
+          ${categories.map(cat => {
+            const count = sorted.filter(p => getProductCats(p).includes(cat)).length;
+            const safeCat = cat.replace(/'/g, "\\'");
+            return `
+              <div class="admin-cat-row" onclick="openAdminManageCat('${safeCat}')">
+                <span>📂 ${cat}</span>
+                <span class="admin-cat-count">${count} Products →</span>
+              </div>
+            `;
+          }).join("")}
+        `;
+        return;
+      }
+
+      // Step 2: Inside selected category — show ONLY this category's products with Photo, Edit & Delete
+      const catProds = sorted.filter(p => getProductCats(p).includes(adminManageCat));
+      const headerHtml = `
+        <div class="admin-cat-header">
+          <strong style="font-size:13.5px; color:var(--primary);">📂 ${adminManageCat} (${catProds.length})</strong>
+          <button class="btn-back" style="padding:4px 10px; font-size:11.5px;" onclick="openAdminManageCat(null)">← All Categories</button>
         </div>
-      `).join("");
+      `;
+
+      if (!catProds.length) {
+        el.innerHTML = headerHtml + `<p style="font-size:12.5px; color:#777; padding:10px 0; text-align:center;">Is category me abhi koi product nahi hai.</p>`;
+        return;
+      }
+
+      el.innerHTML = headerHtml + catProds.map(p => {
+        const thumb = (p.images && p.images.length) ? p.images[0] : "https://via.placeholder.com/100x120?text=No+Img";
+        return `
+          <div class="admin-prod-row">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+              <img class="admin-prod-thumb" src="${thumb}" alt="" />
+              <span style="overflow:hidden; text-overflow:ellipsis;"><strong>${p.name}</strong> (₹${p.price})<br/><small style="color:#666;">${getProductCats(p).join(", ")}</small></span>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="btn-card-edit" style="padding:5px 8px; font-size:11.5px;" onclick="openEditProduct(${p.id})">✏️ Edit</button>
+              <button class="btn-del" onclick="confirmDeleteProduct(${p.id})">🗑️ Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function confirmDeleteProduct(id) {
+      const p = products.find(x => x.id === id);
+      const label = p ? p.name : "this product";
+      if (confirm("Kya aap '" + label + "' ko delete karna chahte hain?")) {
+        deleteProduct(id);
+      }
     }
 
     function deleteProduct(id) {
@@ -1984,6 +2505,103 @@
       renderAdminList();
       renderDressStats();
       renderMainView();
+    }
+
+    // Edit Product Modal Logic
+    let editingImages = [];
+
+    function openEditProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("editProdId").value = String(p.id);
+      document.getElementById("editPName").value = p.name;
+      document.getElementById("editPPrice").value = p.price;
+      document.getElementById("editPMrp").value = p.mrp || p.price;
+      document.getElementById("editPVideo").value = p.video || "";
+      document.getElementById("editPNewImages").value = "";
+
+      const pCats = getProductCats(p);
+      const cbBox = document.getElementById("editPCatCheckboxes");
+      cbBox.innerHTML = categories.map(c => `
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="${c.replace(/"/g, '&quot;')}" ${pCats.includes(c) ? "checked" : ""} />
+          <span>${c}</span>
+        </label>
+      `).join("");
+
+      editingImages = Array.isArray(p.images) ? [...p.images] : [];
+      renderEditPhotos();
+      document.getElementById("editProductModal").classList.add("open");
+    }
+
+    function renderEditPhotos() {
+      const box = document.getElementById("editCurrentPhotos");
+      if (!editingImages.length) {
+        box.innerHTML = `<span style="font-size:12px; color:#777;">Koi purani photo nahi bachi. Neeche se nayi photo select karein.</span>`;
+        return;
+      }
+      box.innerHTML = editingImages.map((src, idx) => `
+        <div class="edit-photo-item">
+          <img src="${src}" alt="" />
+          <button type="button" class="edit-photo-del" onclick="removeEditPhoto(${idx})" title="Remove">×</button>
+        </div>
+      `).join("");
+    }
+
+    function removeEditPhoto(idx) {
+      editingImages.splice(idx, 1);
+      renderEditPhotos();
+    }
+
+    function saveEditedProduct() {
+      const id = Number(document.getElementById("editProdId").value);
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+
+      const name = document.getElementById("editPName").value.trim();
+      const price = parseInt(document.getElementById("editPPrice").value, 10);
+      const mrp = parseInt(document.getElementById("editPMrp").value, 10) || price;
+      const video = document.getElementById("editPVideo").value.trim();
+      const checkedBoxes = Array.from(document.querySelectorAll('input[name="editProdCatCheck"]:checked'));
+      const selectedCats = checkedBoxes.map(cb => cb.value);
+      const newFiles = document.getElementById("editPNewImages").files;
+
+      if (!name || !price) {
+        alert("Product Name aur Selling Price zaroori hai.");
+        return;
+      }
+      if (!selectedCats.length) {
+        alert("Kam se kam 1 category par tick (☑️) zaroor karein!");
+        return;
+      }
+
+      const finishSave = (addedImgs) => {
+        const finalImgs = [...editingImages, ...addedImgs];
+        p.name = name.toUpperCase();
+        p.price = price;
+        p.mrp = mrp;
+        p.cats = selectedCats;
+        p.video = video;
+        p.images = finalImgs.length ? finalImgs : ["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=No+Image"];
+
+        try {
+          localStorage.setItem("mlw_products", JSON.stringify(products));
+        } catch (err) {
+          alert("Storage full! Kuch purane products ya photos delete karein.");
+          return;
+        }
+        closeModal("editProductModal");
+        renderAdminList();
+        renderDressStats();
+        renderMainView();
+        alert("Product update ho gaya hai! Sabhi customers ko dikhane ke liye Dashboard se 'Download Live index.html' dabakar GitHub par upload kar dein.");
+      };
+
+      if (newFiles && newFiles.length > 0) {
+        Promise.all(Array.from(newFiles).map(f => compressImage(f, 800, 0.75))).then(finishSave);
+      } else {
+        finishSave([]);
+      }
     }
 
     // Compress uploaded images so single index.html stays fast & light
@@ -2124,8 +2742,10 @@
     function downloadLiveHtml() {
       const clone = document.documentElement.cloneNode(true);
 
-      // Clean open modals and dynamically rendered elements
+      // Clean open modals, owner mode bar, and dynamically rendered elements
       clone.querySelectorAll(".modal-overlay").forEach(m => m.classList.remove("open"));
+      const expOwnerBar = clone.querySelector("#ownerModeBar");
+      if (expOwnerBar) expOwnerBar.classList.remove("active");
       ["categoryBar", "viewBar", "mainContent", "cartItems", "adminProductList", "adminCatList", "dressStatsList", "pCatCheckboxes"].forEach(id => {
         const el = clone.querySelector("#" + id);
         if (el) el.innerHTML = "";
@@ -2189,6 +2809,7 @@
     }
 
     applySettings();
+    updateOwnerUI();
     renderCategories();
     renderMainView();
     updateCartBadge();
