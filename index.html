@@ -1187,9 +1187,170 @@
       gap: 8px;
     }
 
+
+    /* 1. Internet-Only Offline Lock Overlay */
+    .offline-lock-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      z-index: 99999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .offline-lock-overlay.active {
+      display: flex;
+    }
+
+    .offline-icon {
+      font-size: 56px;
+      margin-bottom: 14px;
+    }
+
+    .offline-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #b30000;
+      margin-bottom: 8px;
+    }
+
+    .offline-msg {
+      font-size: 14px;
+      color: #444;
+      max-width: 320px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .btn-retry-net {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 11px 28px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    }
+
+    /* 2. Photo Protection & Subtle Watermark */
+    .img-slider img,
+    .quick-view-img,
+    .cat-card-img-wrap img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .photo-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .photo-watermark span {
+      font-family: 'FleetwoodRegular', cursive, serif;
+      font-size: 22px;
+      color: rgba(255, 255, 255, 0.42);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      transform: rotate(-22deg);
+      white-space: nowrap;
+      letter-spacing: 1px;
+      user-select: none;
+    }
+
+    /* 3. Out of Stock Badge & Bar */
+    .oos-badge-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      background: rgba(183, 28, 28, 0.9);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 7px 16px;
+      border-radius: 8px;
+      letter-spacing: 1px;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+      pointer-events: none;
+      z-index: 4;
+      white-space: nowrap;
+    }
+
+    .oos-status-bar {
+      width: 100%;
+      background: #ffebee;
+      color: #c62828;
+      border: 1.5px solid #ef9a9a;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.6px;
+      margin-top: auto;
+    }
+
+    .btn-share-photo {
+      width: 100%;
+      margin-top: 8px;
+      background: #f3e5f5;
+      color: #6a1b9a;
+      border: 1.5px solid #ce93d8;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .owner-card-actions {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .btn-card-stock {
+      background: #fff3e0;
+      color: #e65100;
+      border: 1.5px solid #ffcc80;
+      border-radius: 8px;
+      padding: 8px 4px;
+      font-weight: 700;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .btn-card-stock.is-oos {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-color: #a5d6a7;
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- Internet-Only Offline Lock -->
+  <div class="offline-lock-overlay" id="offlineLockOverlay">
+    <div class="offline-icon">📶</div>
+    <div class="offline-title">No Internet Connection</div>
+    <div class="offline-msg">
+      <b>Mam's App</b> dekhne ke liye kripya apna Mobile Data ya Wi-Fi ON karein. Bina internet ke yeh app nahi khulega.
+    </div>
+    <button class="btn-retry-net" onclick="checkInternetStatus()">🔄 Retry</button>
+  </div>
 
   <!-- Owner Mode Bar (Visible ONLY when logged in as Owner) -->
   <div class="owner-mode-bar" id="ownerModeBar">
@@ -1320,9 +1481,11 @@
         <h3 id="qvTitle" style="font-size:14.5px; line-height:1.3;">Dress Details</h3>
         <button class="close-btn" style="background:#f0f0f0; color:#222;" onclick="closeModal('quickViewModal')">✕</button>
       </div>
-      <div class="qv-viewer-wrap" id="qvViewerWrap">
+      <div class="qv-viewer-wrap" id="qvViewerWrap" oncontextmenu="return false;">
         <button class="qv-arrow prev" id="qvPrevBtn" onclick="qvSlide(-1)">‹</button>
-        <img id="qvImg" class="quick-view-img" src="" alt="" onclick="toggleQvZoom()" />
+        <img id="qvImg" class="quick-view-img" src="" alt="" draggable="false" oncontextmenu="return false;" onclick="toggleQvZoom()" />
+        <div class="photo-watermark"><span>Mam's Ladies Wear</span></div>
+        <div class="oos-badge-overlay" id="qvOosBadge" style="display:none;">OUT OF STOCK</div>
         <button class="qv-arrow next" id="qvNextBtn" onclick="qvSlide(1)">›</button>
         <div class="qv-counter" id="qvCounter">1 / 1</div>
       </div>
@@ -1332,9 +1495,13 @@
         <button class="qv-zoom-btn" onclick="resetQvZoom()">↺ Reset</button>
       </div>
       <div id="qvPrice" style="font-size:17px; font-weight:800; margin-bottom:10px; text-align:center;"></div>
-      <div class="card-actions">
-        <button class="btn-cart" id="qvCartBtn">+ CART</button>
-        <button class="btn-wa" id="qvWaBtn">WHATSAPP</button>
+      <div id="qvOosBar" class="oos-status-bar" style="display:none; margin-bottom:6px;">🚫 OUT OF STOCK</div>
+      <div id="qvActionArea">
+        <div class="card-actions">
+          <button class="btn-cart" id="qvCartBtn">+ CART</button>
+          <button class="btn-wa" id="qvWaBtn">WHATSAPP</button>
+        </div>
+        <button class="btn-share-photo" id="qvShareBtn">📤 Share Photo on WhatsApp</button>
       </div>
     </div>
   </div>
@@ -1793,7 +1960,7 @@
     }
 
     /*__MLW_DATA_START__*/
-    const DATA_VERSION = 12;
+    const DATA_VERSION = 13;
     const DEFAULT_CATEGORIES = [
       "Bridal Lehenga",
       "Bridal Saree",
@@ -2056,10 +2223,13 @@
         const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
         const imgs = p.images && p.images.length ? p.images : ["https://via.placeholder.com/600x750?text=No+Image"];
         const catLabel = getProductCats(p).join(" • ");
+        const isOos = !!p.outOfStock;
         return `
           <div class="product-card">
-            <div class="img-slider" ontouchstart="cardTouchStart(event)" ontouchend="cardTouchEnd(event, ${p.id})">
-              <img src="${imgs[idx % imgs.length]}" alt="${p.name}" onclick="openQuickView(${p.id})" />
+            <div class="img-slider" oncontextmenu="return false;" ontouchstart="cardTouchStart(event)" ontouchend="cardTouchEnd(event, ${p.id})">
+              <img src="${imgs[idx % imgs.length]}" alt="${p.name}" draggable="false" oncontextmenu="return false;" onclick="openQuickView(${p.id})" style="${isOos ? 'opacity:0.72;' : ''}" />
+              <div class="photo-watermark"><span>Mam's Ladies Wear</span></div>
+              ${isOos ? `<div class="oos-badge-overlay">OUT OF STOCK</div>` : ""}
               ${p.video ? `<a class="video-badge" href="${p.video}" target="_blank">▶ Live Video</a>` : ""}
               <button class="like-badge" onclick="likeProduct(${p.id})">❤️ ${p.likes}</button>
               ${imgs.length > 1 ? `
@@ -2071,17 +2241,23 @@
             <div class="card-body">
               <div class="prod-cat">${catLabel}</div>
               <div class="prod-title" onclick="openQuickView(${p.id})">${p.name}</div>
-              <div class="price-row">
-                <span class="price-now">₹${p.price}</span>
-                ${p.mrp > p.price ? `<span class="price-mrp">₹${p.mrp}</span>` : ""}
-                ${off > 0 ? `<span class="price-off">(${off}% OFF)</span>` : ""}
-              </div>
-              <div class="card-actions">
-                <button class="btn-cart" onclick="addToCart(${p.id})">+ CART</button>
-                <button class="btn-wa" onclick="orderSingleWA(${p.id})">WHATSAPP</button>
-              </div>
+              ${!isOos ? `
+                <div class="price-row">
+                  <span class="price-now">₹${p.price}</span>
+                  ${p.mrp > p.price ? `<span class="price-mrp">₹${p.mrp}</span>` : ""}
+                  ${off > 0 ? `<span class="price-off">(${off}% OFF)</span>` : ""}
+                </div>
+                <div class="card-actions">
+                  <button class="btn-cart" onclick="addToCart(${p.id})">+ CART</button>
+                  <button class="btn-wa" onclick="orderSingleWA(${p.id})">WHATSAPP</button>
+                </div>
+                <button class="btn-share-photo" onclick="shareProductPhoto(${p.id})">📤 Share Photo on WhatsApp</button>
+              ` : `
+                <div class="oos-status-bar">🚫 OUT OF STOCK</div>
+              `}
               ${isOwnerLoggedIn ? `
                 <div class="owner-card-actions">
+                  <button class="btn-card-stock ${isOos ? 'is-oos' : ''}" onclick="toggleOutOfStock(${p.id})">${isOos ? '✅ In Stock' : '🚫 Out Stock'}</button>
                   <button class="btn-card-edit" onclick="openEditProduct(${p.id})">✏️ Edit</button>
                   <button class="btn-card-delete" onclick="confirmDeleteProduct(${p.id})">🗑️ Delete</button>
                 </div>
@@ -2190,10 +2366,18 @@
 
       qvProdId = id;
       qvImgIdx = sliderIndex[id] || 0;
+      const isOos = !!p.outOfStock;
       document.getElementById("qvTitle").textContent = p.name;
-      document.getElementById("qvPrice").textContent = "₹" + p.price + (p.mrp > p.price ? " (MRP ₹" + p.mrp + ")" : "");
-      document.getElementById("qvCartBtn").onclick = () => { addToCart(p.id); closeModal("quickViewModal"); };
-      document.getElementById("qvWaBtn").onclick = () => { orderSingleWA(p.id); };
+      document.getElementById("qvOosBadge").style.display = isOos ? "block" : "none";
+      document.getElementById("qvPrice").style.display = isOos ? "none" : "block";
+      document.getElementById("qvOosBar").style.display = isOos ? "block" : "none";
+      document.getElementById("qvActionArea").style.display = isOos ? "none" : "block";
+      if (!isOos) {
+        document.getElementById("qvPrice").textContent = "₹" + p.price + (p.mrp > p.price ? " (MRP ₹" + p.mrp + ")" : "");
+        document.getElementById("qvCartBtn").onclick = () => { addToCart(p.id); closeModal("quickViewModal"); };
+        document.getElementById("qvWaBtn").onclick = () => { orderSingleWA(p.id); };
+        document.getElementById("qvShareBtn").onclick = () => { shareProductPhoto(p.id); };
+      }
       renderQvImage();
       document.getElementById("quickViewModal").classList.add("open");
     }
@@ -2263,16 +2447,77 @@
       openCart();
     }
 
+    function getProductShareUrl(id) {
+      if (window.location.protocol.startsWith("http")) {
+        return window.location.origin + window.location.pathname + "?product=" + id;
+      }
+      return "https://mamsladieswear-cyber.github.io/Mams-Ladies-Wear/?product=" + id;
+    }
+
     function orderSingleWA(id) {
       const p = products.find(x => x.id === id);
-      if (!p) return;
+      if (!p || p.outOfStock) return;
       p.waClicks = (p.waClicks || 0) + 1;
       localStorage.setItem("mlw_products", JSON.stringify(products));
       const catText = getProductCats(p).join(", ");
+      const prodLink = getProductShareUrl(p.id);
       trackEvent('whatsapp_order_click', { dress_name: p.name, category: catText, price: p.price });
-      const msg = `Hello Mam's Ladies Wear, I want to order:%0A*${p.name}*%0ACategory: ${catText}%0APrice: ₹${p.price}`;
-      window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank");
+      const rawMsg = `Hello Mam's Ladies Wear, I want to order:\n*${p.name}*\nCategory: ${catText}\nPrice: ₹${p.price}\nPhoto Link: ${prodLink}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(rawMsg)}`, "_blank");
     }
+
+    async function shareProductPhoto(id) {
+      const p = products.find(x => x.id === id);
+      if (!p || p.outOfStock) return;
+      const catText = getProductCats(p).join(", ");
+      const prodLink = getProductShareUrl(p.id);
+      const textMsg = `Hello Mam's Ladies Wear, I want to order:\n${p.name}\nCategory: ${catText}\nPrice: ₹${p.price}\nPhoto Link: ${prodLink}`;
+      const idx = sliderIndex[id] || 0;
+      const imgs = p.images && p.images.length ? p.images : [];
+      const imgSrc = imgs.length ? imgs[idx % imgs.length] : "";
+
+      try {
+        if (navigator.share && imgSrc) {
+          const res = await fetch(imgSrc);
+          const blob = await res.blob();
+          const file = new File([blob], "mams-dress.jpg", { type: blob.type || "image/jpeg" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: p.name,
+              text: textMsg,
+              files: [file]
+            });
+            return;
+          }
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+      // Fallback: direct WhatsApp message with product photo link
+      orderSingleWA(id);
+    }
+
+    function toggleOutOfStock(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      p.outOfStock = !p.outOfStock;
+      localStorage.setItem("mlw_products", JSON.stringify(products));
+      renderAdminList();
+      renderMainView();
+    }
+
+    // Internet-Only Offline Lock Logic
+    function checkInternetStatus() {
+      const overlay = document.getElementById("offlineLockOverlay");
+      if (!overlay) return;
+      if (navigator.onLine) {
+        overlay.classList.remove("active");
+      } else {
+        overlay.classList.add("active");
+      }
+    }
+    window.addEventListener("online", checkInternetStatus);
+    window.addEventListener("offline", checkInternetStatus);
 
     function checkoutWhatsApp() {
       if (!cart.length) return;
@@ -2482,9 +2727,10 @@
               <img class="admin-prod-thumb" src="${thumb}" alt="" />
               <span style="overflow:hidden; text-overflow:ellipsis;"><strong>${p.name}</strong> (₹${p.price})<br/><small style="color:#666;">${getProductCats(p).join(", ")}</small></span>
             </div>
-            <div style="display:flex; gap:5px; flex-shrink:0;">
-              <button class="btn-card-edit" style="padding:5px 8px; font-size:11.5px;" onclick="openEditProduct(${p.id})">✏️ Edit</button>
-              <button class="btn-del" onclick="confirmDeleteProduct(${p.id})">🗑️ Delete</button>
+            <div style="display:flex; gap:4px; flex-shrink:0;">
+              <button class="btn-card-stock ${p.outOfStock ? 'is-oos' : ''}" style="padding:5px 6px; font-size:11px;" onclick="toggleOutOfStock(${p.id})">${p.outOfStock ? 'In Stock' : 'Out Stock'}</button>
+              <button class="btn-card-edit" style="padding:5px 7px; font-size:11px;" onclick="openEditProduct(${p.id})">Edit</button>
+              <button class="btn-del" style="padding:5px 7px; font-size:11px;" onclick="confirmDeleteProduct(${p.id})">Del</button>
             </div>
           </div>
         `;
@@ -2746,6 +2992,8 @@
       clone.querySelectorAll(".modal-overlay").forEach(m => m.classList.remove("open"));
       const expOwnerBar = clone.querySelector("#ownerModeBar");
       if (expOwnerBar) expOwnerBar.classList.remove("active");
+      const expOffline = clone.querySelector("#offlineLockOverlay");
+      if (expOffline) expOffline.classList.remove("active");
       ["categoryBar", "viewBar", "mainContent", "cartItems", "adminProductList", "adminCatList", "dressStatsList", "pCatCheckboxes"].forEach(id => {
         const el = clone.querySelector("#" + id);
         if (el) el.innerHTML = "";
@@ -2808,11 +3056,28 @@
       document.getElementById(id).classList.remove("open");
     }
 
+    checkInternetStatus();
     applySettings();
     updateOwnerUI();
     renderCategories();
     renderMainView();
     updateCartBadge();
+
+    // Auto-open product if opened from a WhatsApp direct product link (?product=ID)
+    (function checkDirectProductLink() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const pid = params.get("product");
+        if (pid) {
+          const found = products.find(x => String(x.id) === String(pid));
+          if (found) {
+            const firstCat = getProductCats(found)[0];
+            if (firstCat) selectCat(firstCat);
+            setTimeout(() => openQuickView(found.id), 250);
+          }
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
