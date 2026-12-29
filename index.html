@@ -1704,7 +1704,7 @@
         <div class="section-card" style="border: 2px solid #1565c0; background: #e3f2fd;">
           <h4 style="color:#0d47a1;">☁️ GitHub Auto-Sync (2,000+ HD Photos — 1-Time Setup)</h4>
           <p style="font-size:12px; color:#1a237e; margin-bottom:10px; line-height:1.45;">
-            Ek baar apna <b>GitHub Token</b> yahan save kar dein — uske baad jab bhi aap naya product, photo, price ya Out of Stock save karenge, wo <b>apne aap live</b> ho jayega! Baar-baar <code>index.html</code> download/upload nahi karna padega.
+            Ek baar apna <b>GitHub Token</b> yahan save kar dein — uske baad jab bhi aap naya product, photo, price ya Out of Stock save karenge, wo <b>apne aap live</b> ho jayega (aur product/photo delete karne par GitHub folder se bhi auto-delete hoga)! Baar-baar <code>index.html</code> download/upload nahi karna padega.
           </p>
           <div id="ghSyncStatus" style="font-size:12px; font-weight:700; padding:7px 10px; border-radius:8px; background:#fff; margin-bottom:10px; color:#b71c1c;">
             ⚪ Status: Not Connected
@@ -1728,6 +1728,26 @@
             <button class="btn-primary" style="background:#2e7d32;" onclick="manualSyncAllToGitHub()">☁️ Sync All Now</button>
           </div>
           <div id="ghProgressMsg" style="font-size:11.5px; color:#0d47a1; margin-top:8px; font-weight:600; display:none;"></div>
+          <!-- Owner-Only GitHub 1 GB Storage Meter -->
+          <div id="ghStorageBox" style="background:#ffffff; border:1px solid #90caf9; border-radius:10px; padding:10px 12px; margin-top:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+              <span style="font-size:12px; font-weight:800; color:#0d47a1;">💾 GitHub Storage (Sirf Owner ko dikhega)</span>
+              <div style="display:flex; gap:5px;">
+                <button type="button" onclick="fetchGhStorageInfo(true)" style="background:#e3f2fd; color:#0d47a1; border:1px solid #90caf9; border-radius:12px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer;">🔄 Refresh</button>
+                <button type="button" onclick="cleanUnusedGhImages()" style="background:#fff3e0; color:#e65100; border:1px solid #ffcc80; border-radius:12px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer;">🧹 Clean</button>
+              </div>
+            </div>
+            <div style="width:100%; height:10px; background:#e0e0e0; border-radius:99px; overflow:hidden; margin-bottom:6px;">
+              <div id="ghStorageBar" style="width:0%; height:100%; background:#2e7d32; transition:width 0.3s ease;"></div>
+            </div>
+            <div id="ghStorageText" style="font-size:11.5px; color:#333; line-height:1.45;">
+              GitHub Token connect hone ke baad yahan dikhega ki 1 GB (~1,024 MB) me kitna bhara hai aur kitna khali hai.
+            </div>
+            <div id="ghStorageMeta" style="font-size:11px; color:#555; margin-top:3px;"></div>
+            <div style="font-size:10.5px; color:#777; margin-top:4px; line-height:1.35;">
+              Note: Product/photo delete karne par live folder se turant hat jati hai; GitHub ka total repo size history ki wajah se kuch der baad update hota hai.
+            </div>
+          </div>
         </div>
 
         <!-- Publish All Changes (Single Main File) -->
@@ -2794,6 +2814,8 @@
       renderAdminList();
       renderDressStats();
       updateGhStatusUI();
+      renderGhCatalogCount();
+      if (getGhConfig().token) fetchGhStorageInfo(false);
       document.getElementById("adminModal").classList.add("open");
     }
 
@@ -2935,16 +2957,23 @@
     }
 
     function deleteProduct(id) {
+      const target = products.find(p => p.id === id);
+      const oldImgs = (target && Array.isArray(target.images)) ? [...target.images] : [];
       products = products.filter(p => p.id !== id);
       saveProductsToDB();
       renderAdminList();
       renderDressStats();
       renderMainView();
-      if (getGhConfig().token) syncCatalogToGitHub("Delete product");
+      renderGhCatalogCount();
+      if (getGhConfig().token) {
+        const pathsToDelete = oldImgs.map(extractGhImagePath).filter(Boolean).filter(path => !isGhPathStillUsed(path));
+        syncCatalogToGitHub("Delete product: " + (target ? target.name : id), false, pathsToDelete);
+      }
     }
 
     // Edit Product Modal Logic
     let editingImages = [];
+    let removedEditPhotos = [];
 
     function openEditProduct(id) {
       const p = products.find(x => x.id === id);
@@ -2966,6 +2995,7 @@
       `).join("");
 
       editingImages = Array.isArray(p.images) ? [...p.images] : [];
+      removedEditPhotos = [];
       renderEditPhotos();
       document.getElementById("editProductModal").classList.add("open");
     }
@@ -2985,6 +3015,8 @@
     }
 
     function removeEditPhoto(idx) {
+      const removed = editingImages[idx];
+      if (removed) removedEditPhotos.push(removed);
       editingImages.splice(idx, 1);
       renderEditPhotos();
     }
@@ -3020,12 +3052,22 @@
         p.video = video;
         p.images = finalImgs.length ? finalImgs : ["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=No+Image"];
 
+        const pathsToDelete = removedEditPhotos
+          .map(extractGhImagePath)
+          .filter(Boolean)
+          .filter((path, idx, arr) => arr.indexOf(path) === idx && !isGhPathStillUsed(path));
+        removedEditPhotos = [];
         saveProductsToDB().then(() => {
           closeModal("editProductModal");
           renderAdminList();
           renderDressStats();
           renderMainView();
-          if (getGhConfig().token) { syncCatalogToGitHub("Edit product: " + name, true); } else { alert("Product update ho gaya! Live karne ke liye GitHub Token connect karein ya 'Download Live index.html' dabayein."); }
+          renderGhCatalogCount();
+          if (getGhConfig().token) {
+            syncCatalogToGitHub("Edit product: " + name, true, pathsToDelete);
+          } else {
+            alert("Product update ho gaya! Live karne ke liye GitHub Token connect karein ya 'Download Live index.html' dabayein.");
+          }
         }).catch(() => {
           alert("Phone ki storage full ho gayi hai! Kripya phone me thodi space khali karein.");
         });
@@ -3073,12 +3115,18 @@
         alert("Pehle apni gallery se naya logo select karein!");
         return;
       }
+      const oldLogoPath = extractGhImagePath(settings.logo);
       compressImage(fileInput.files[0], 256, 0.85).then(newLogoData => {
         settings.logo = newLogoData;
         saveSettingsToDB().then(() => {
           applyLogo(newLogoData);
           fileInput.value = "";
-          if (getGhConfig().token) { syncCatalogToGitHub("Update App Logo", true); } else { alert("Naya App Logo save ho gaya hai!"); }
+          if (getGhConfig().token) {
+            const delList = oldLogoPath ? [oldLogoPath] : [];
+            syncCatalogToGitHub("Update App Logo", true, delList);
+          } else {
+            alert("Naya App Logo save ho gaya hai!");
+          }
         }).catch(() => {
           alert("Logo save karne me dikkat aayi! Dobara koshish karein.");
         });
@@ -3182,6 +3230,14 @@
       if (expOwnerBar) expOwnerBar.classList.remove("active");
       const expOffline = clone.querySelector("#offlineLockOverlay");
       if (expOffline) expOffline.classList.remove("active");
+      const expTok = clone.querySelector("#ghTokenInput");
+      if (expTok) expTok.setAttribute("value", "");
+      const expBar = clone.querySelector("#ghStorageBar");
+      if (expBar) { expBar.style.width = "0%"; expBar.style.background = "#2e7d32"; }
+      const expSt = clone.querySelector("#ghStorageText");
+      if (expSt) expSt.textContent = "GitHub Token connect hone ke baad yahan dikhega ki 1 GB (~1,024 MB) me kitna bhara hai aur kitna khali hai.";
+      const expSm = clone.querySelector("#ghStorageMeta");
+      if (expSm) expSm.textContent = "";
       ["categoryBar", "viewBar", "mainContent", "cartItems", "adminProductList", "adminCatList", "dressStatsList", "pCatCheckboxes"].forEach(id => {
         const el = clone.querySelector("#" + id);
         if (el) el.innerHTML = "";
@@ -3313,6 +3369,97 @@
       return btoa(bin);
     }
 
+    function extractGhImagePath(src) {
+      if (typeof src !== "string") return null;
+      const clean = src.split("?")[0].split("#")[0].trim();
+      if (clean.startsWith("./images/")) return clean.slice(2);
+      if (clean.startsWith("images/")) return clean;
+      return null;
+    }
+
+    function isGhPathStillUsed(path) {
+      if (!path) return false;
+      if (extractGhImagePath(settings.logo) === path) return true;
+      for (let i = 0; i < products.length; i++) {
+        const imgs = products[i].images;
+        if (Array.isArray(imgs)) {
+          for (let j = 0; j < imgs.length; j++) {
+            if (extractGhImagePath(imgs[j]) === path) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function renderGhCatalogCount() {
+      const metaEl = document.getElementById("ghStorageMeta");
+      if (!metaEl) return;
+      let totalPhotos = 0;
+      let ghPhotos = 0;
+      for (let i = 0; i < products.length; i++) {
+        const imgs = products[i].images;
+        if (Array.isArray(imgs)) {
+          for (let j = 0; j < imgs.length; j++) {
+            const s = imgs[j];
+            if (typeof s === "string" && !s.includes("via.placeholder.com")) {
+              totalPhotos++;
+              if (extractGhImagePath(s)) ghPhotos++;
+            }
+          }
+        }
+      }
+      metaEl.textContent = `📦 Active: ${products.length} Products | 🖼️ ${totalPhotos} Photos (${ghPhotos} GitHub पर)`;
+    }
+
+    function renderGhStorageUI(repoData) {
+      const bar = document.getElementById("ghStorageBar");
+      const txt = document.getElementById("ghStorageText");
+      if (!bar || !txt || !repoData) return;
+      const usedKB = Number(repoData.size) || 0;
+      const usedMB = usedKB / 1024;
+      const totalMB = 1024; // ~1 GB recommended GitHub repo limit
+      const freeMB = Math.max(0, totalMB - usedMB);
+      const pct = Math.min(100, (usedMB / totalMB) * 100);
+      bar.style.width = (usedKB > 0 ? Math.max(1.5, pct) : 0).toFixed(1) + "%";
+      if (pct >= 85) {
+        bar.style.background = "#c62828";
+      } else if (pct >= 60) {
+        bar.style.background = "#ef6c00";
+      } else {
+        bar.style.background = "#2e7d32";
+      }
+      const usedLabel = usedMB < 1 ? `${usedKB.toFixed(0)} KB` : `${usedMB.toFixed(2)} MB`;
+      const freeLabel = `${freeMB.toFixed(2)} MB`;
+      const warn = pct >= 85 ? " ⚠️ Storage bharne wala hai!" : "";
+      txt.innerHTML = `<b>Bhara hai:</b> ${usedLabel} / 1,024 MB (~1 GB) &nbsp;|&nbsp; <b>Khali hai:</b> ${freeLabel} (${pct.toFixed(1)}%)${warn}`;
+      renderGhCatalogCount();
+    }
+
+    async function fetchGhStorageInfo(isManual = false) {
+      const cfg = getGhConfig();
+      const txt = document.getElementById("ghStorageText");
+      if (!cfg.token || !cfg.owner || !cfg.repo) {
+        if (txt) txt.textContent = "GitHub Token connect hone ke baad yahan dikhega ki 1 GB (~1,024 MB) me kitna bhara hai aur kitna khali hai.";
+        renderGhCatalogCount();
+        return;
+      }
+      if (isManual && txt) txt.textContent = "⏳ Storage check ho raha hai...";
+      try {
+        const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}?t=${Date.now()}`, {
+          headers: { "Authorization": "Bearer " + cfg.token, "Accept": "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (!res.ok) {
+          if (txt) txt.textContent = "⚠️ Storage size nahi mil paaya (" + res.status + "). Token check karein.";
+          return;
+        }
+        const repoData = await res.json();
+        renderGhStorageUI(repoData);
+      } catch (err) {
+        if (txt) txt.textContent = "⚠️ Internet error: Storage check nahi hua.";
+      }
+    }
+
     async function ghPutFile(path, base64Content, commitMsg) {
       const cfg = getGhConfig();
       if (!cfg.token || !cfg.owner || !cfg.repo) throw new Error("GitHub not configured");
@@ -3326,7 +3473,7 @@
       // Check existing SHA if updating
       let sha = undefined;
       try {
-        const getRes = await fetch(apiUrl + "?ref=" + (cfg.branch || "main"), { headers });
+        const getRes = await fetch(apiUrl + "?ref=" + (cfg.branch || "main") + "&t=" + Date.now(), { headers, cache: "no-store" });
         if (getRes.ok) {
           const getData = await getRes.json();
           sha = getData.sha;
@@ -3352,6 +3499,122 @@
       return await putRes.json();
     }
 
+    async function ghDeleteFile(path, commitMsg) {
+      const cfg = getGhConfig();
+      if (!cfg.token || !cfg.owner || !cfg.repo || !path) return false;
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
+      const headers = {
+        "Authorization": "Bearer " + cfg.token,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      try {
+        const getRes = await fetch(apiUrl + "?ref=" + (cfg.branch || "main") + "&t=" + Date.now(), { headers, cache: "no-store" });
+        if (getRes.status === 404) return true; // already deleted
+        if (!getRes.ok) return false;
+        const getData = await getRes.json();
+        if (!getData.sha) return false;
+
+        const delRes = await fetch(apiUrl, {
+          method: "DELETE",
+          headers,
+          body: JSON.stringify({
+            message: commitMsg || ("Delete unused file " + path),
+            sha: getData.sha,
+            branch: cfg.branch || "main"
+          })
+        });
+        return delRes.ok;
+      } catch (e) {
+        console.warn("Delete failed for", path, e);
+        return false;
+      }
+    }
+
+    async function cleanUnusedGhImages() {
+      const cfg = getGhConfig();
+      if (!cfg.token || !cfg.owner || !cfg.repo) {
+        alert("Pehle apna GitHub Token dalkar 'Save & Connect' dabayein.");
+        return;
+      }
+      setGhProgress("⏳ GitHub images folder scan ho raha hai...");
+      try {
+        const headers = { "Authorization": "Bearer " + cfg.token, "Accept": "application/vnd.github+json" };
+        // Build safe set of referenced image paths from BOTH local state and live catalog.json
+        const usedSet = new Set();
+        const addUsed = (pList, logoVal) => {
+          const lp = extractGhImagePath(logoVal);
+          if (lp) usedSet.add(lp);
+          if (Array.isArray(pList)) {
+            pList.forEach(p => {
+              if (p && Array.isArray(p.images)) {
+                p.images.forEach(src => {
+                  const ep = extractGhImagePath(src);
+                  if (ep) usedSet.add(ep);
+                });
+              }
+            });
+          }
+        };
+        addUsed(products, settings.logo);
+
+        try {
+          const catRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/data/catalog.json?ref=${cfg.branch || "main"}&t=${Date.now()}`, { headers, cache: "no-store" });
+          if (catRes.ok) {
+            const catMeta = await catRes.json();
+            if (catMeta && catMeta.content) {
+              const binStr = atob(catMeta.content.replace(/\s/g, ""));
+              const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
+              const liveJson = JSON.parse(new TextDecoder().decode(bytes));
+              addUsed(liveJson.products, liveJson.settings ? liveJson.settings.logo : "");
+            }
+          }
+        } catch (e) {}
+
+        const dirRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/images?ref=${cfg.branch || "main"}&t=${Date.now()}`, { headers, cache: "no-store" });
+        if (dirRes.status === 404) {
+          setGhProgress("✅ Koi extra photo nahi mili (images folder abhi khali hai).");
+          alert("GitHub par images folder me abhi koi photo nahi hai.");
+          return;
+        }
+        if (!dirRes.ok) throw new Error("Folder scan error (" + dirRes.status + ")");
+        const files = await dirRes.json();
+        if (!Array.isArray(files)) return;
+
+        const orphans = files.filter(f =>
+          f.type === "file" &&
+          (f.name.startsWith("prod_") || f.name.startsWith("shop_logo_")) &&
+          !usedSet.has("images/" + f.name)
+        );
+
+        if (!orphans.length) {
+          setGhProgress("✅ Folder bilkul saaf hai — koi unused photo nahi mili.");
+          alert("✅ Aapka GitHub images folder bilkul saaf hai! Koi extra/bekar photo nahi mili.");
+          return;
+        }
+
+        if (!confirm(`GitHub images folder me ${orphans.length} purani/unused photo mili hain jo kisi bhi product me use nahi ho rahi hain. Kya unhe delete karein?`)) {
+          setGhProgress("");
+          return;
+        }
+
+        let deletedCount = 0;
+        for (let i = 0; i < orphans.length; i++) {
+          setGhProgress(`⏳ Unused photo delete ho rahi hai (${i + 1}/${orphans.length})...`);
+          const ok = await ghDeleteFile("images/" + orphans[i].name, "Clean unused image " + orphans[i].name);
+          if (ok) deletedCount++;
+        }
+
+        setGhProgress(`✅ ${deletedCount} unused photo GitHub se delete ho gayi!`);
+        await fetchGhStorageInfo(false);
+        alert(`✅ ${deletedCount} purani/unused photo GitHub folder se delete ho gayi hain!`);
+      } catch (err) {
+        setGhProgress("⚠️ Clean error: " + err.message);
+        alert("Clean karne me dikkat aayi: " + err.message);
+      }
+    }
+
     async function saveAndTestGitHub() {
       const owner = (document.getElementById("ghOwnerInput").value || "").trim();
       const repo = (document.getElementById("ghRepoInput").value || "").trim();
@@ -3362,8 +3625,9 @@
       }
       setGhProgress("⏳ GitHub connection check ho raha hai...");
       try {
-        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-          headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}?t=${Date.now()}`, {
+          headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" },
+          cache: "no-store"
         });
         if (!res.ok) {
           setGhProgress("❌ Connection fail! Token ya Repo name check karein.");
@@ -3374,21 +3638,23 @@
         const branch = repoData.default_branch || "main";
         localStorage.setItem("mlw_gh_config", JSON.stringify({ owner, repo, branch, token }));
         updateGhStatusUI();
+        renderGhStorageUI(repoData);
         setGhProgress("✅ GitHub connect ho gaya! Ab 'Sync All Now' dabayein.");
-        alert("✅ GitHub successfully connect ho gaya! Ab '☁️ Sync All Now' button dabayein taaki aapke purane products bhi GitHub par sync ho jayein.");
+        alert("✅ GitHub successfully connect ho gaya! Upar Storage bar me aapka 1 GB space dikh raha hai. Ab '☁️ Sync All Now' button dabayein taaki aapke purane products bhi GitHub par sync ho jayein.");
       } catch (err) {
         setGhProgress("❌ Network error: " + err.message);
         alert("Network error! Internet check karke dobara koshish karein.");
       }
     }
 
-    async function syncCatalogToGitHub(reason, showAlert = false) {
+    async function syncCatalogToGitHub(reason, showAlert = false, filesToDelete = []) {
       const cfg = getGhConfig();
       if (!cfg.token || !cfg.owner || !cfg.repo) return false;
 
       try {
         setGhProgress("⏳ Photos aur data GitHub par upload ho raha hai...");
-        // 1. Upload any base64 product images to images/ folder
+        // 1. Upload any base64 product images to images/ folder using unique filenames
+        const tsBatch = Date.now();
         for (let i = 0; i < products.length; i++) {
           const p = products[i];
           if (Array.isArray(p.images)) {
@@ -3398,7 +3664,7 @@
                 const isWebp = src.startsWith("data:image/webp");
                 const ext = isWebp ? "webp" : "jpg";
                 const pureB64 = src.split(",")[1];
-                const imgPath = `images/prod_${p.id}_${j}.${ext}`;
+                const imgPath = `images/prod_${p.id}_${tsBatch}_${j}.${ext}`;
                 setGhProgress(`⏳ Photo upload ho rahi hai (${i + 1}/${products.length})...`);
                 await ghPutFile(imgPath, pureB64, `Upload image for ${p.name}`);
                 p.images[j] = "./" + imgPath;
@@ -3421,7 +3687,7 @@
         await saveSettingsToDB();
         await saveCategoriesToDB();
 
-        // 4. Push lightweight data/catalog.json to GitHub
+        // 4. Push lightweight data/catalog.json FIRST (so live site never breaks)
         setGhProgress("⏳ Live catalog update ho raha hai...");
         const payload = {
           version: Date.now(),
@@ -3432,9 +3698,24 @@
         const jsonB64 = utf8ToBase64(JSON.stringify(payload));
         await ghPutFile("data/catalog.json", jsonB64, reason || "Update Mam's Ladies Wear catalog");
 
-        setGhProgress("✅ Live sync complete! 1–2 minute me sabhi customers ko dikhega.");
+        // 5. Auto-Delete removed photos from GitHub images/ folder
+        let deletedCount = 0;
+        if (Array.isArray(filesToDelete) && filesToDelete.length > 0) {
+          const uniqueDel = filesToDelete.filter((x, idx, arr) => x && arr.indexOf(x) === idx && !isGhPathStillUsed(x));
+          for (let k = 0; k < uniqueDel.length; k++) {
+            setGhProgress(`⏳ Purani photo delete ho rahi hai (${k + 1}/${uniqueDel.length})...`);
+            const ok = await ghDeleteFile(uniqueDel[k], "Auto-delete removed photo " + uniqueDel[k]);
+            if (ok) deletedCount++;
+          }
+        }
+
+        // 6. Refresh Owner-Only Storage Meter
+        await fetchGhStorageInfo(false);
+
+        const delNote = deletedCount > 0 ? ` (${deletedCount} purani photo GitHub se delete bhi ho gayi!)` : "";
+        setGhProgress(`✅ Live sync complete!${delNote} 1–2 minute me sabhi customers ko dikhega.`);
         if (showAlert) {
-          alert("✅ Sabhi products aur HD photos GitHub par live sync ho gaye hain! 1–2 minute me sabhi customers ko dikhne lagenge.");
+          alert(`✅ Sabhi products aur HD photos GitHub par live sync ho gaye hain!${delNote} 1–2 minute me sabhi customers ko dikhne lagenge.`);
         }
         return true;
       } catch (err) {
