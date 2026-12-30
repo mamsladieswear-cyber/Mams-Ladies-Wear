@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--primary: #000000; --bg-color: #ff00ff; --dash-header: #0000ff; --dash-bg: #00ff00; --font-family: Arial, Helvetica, sans-serif;"><head>
+<html lang="en" style="--primary: #c77700; --bg-color: #fdf9f0; --dash-header: #9c5c00; --dash-bg: #fffcf2; --font-family: Arial, Helvetica, sans-serif;"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#d81b9c">
@@ -1427,7 +1427,19 @@
     }
 
     .owner-card-actions {
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .btn-card-copy {
+      background: #f3e5f5;
+      color: #6a1b9a;
+      border: 1.5px solid #ce93d8;
+      border-radius: 8px;
+      padding: 8px 4px;
+      font-weight: 700;
+      font-size: 11.5px;
+      cursor: pointer;
     }
 
     .btn-card-stock {
@@ -1583,17 +1595,17 @@
   <div class="modal-overlay" id="quickViewModal">
     <div class="modal-box qv-fullscreen-box">
       <div class="qv-fs-top">
-        <h3 id="qvTitle">Dress Details</h3>
+        <h3 id="qvTitle">DRAPE SARAG SAREE</h3>
         <button class="close-btn" style="background:rgba(255,255,255,0.22); color:#fff;" onclick="closeModal('quickViewModal')">✕</button>
       </div>
       <div class="qv-viewer-wrap" id="qvViewerWrap" oncontextmenu="return false;">
-        <button class="qv-arrow prev" id="qvPrevBtn" onclick="qvSlide(-1)">‹</button>
+        <button class="qv-arrow prev" id="qvPrevBtn" onclick="qvSlide(-1)" style="display: block;">‹</button>
         <div class="qv-img-stage" id="qvImgStage">
-          <img id="qvImg" class="quick-view-img" src="" alt="" draggable="false" oncontextmenu="return false;" onclick="toggleQvZoom()">
+          <img id="qvImg" class="quick-view-img" src="./images/prod_1798566136997_1798566137045_3.webp" alt="" draggable="false" oncontextmenu="return false;" onclick="toggleQvZoom()" style="max-width: 100%; max-height: 100%; transform: none; cursor: zoom-in;">
         </div>
         <div class="oos-badge-overlay" id="qvOosBadge" style="display:none;">OUT OF STOCK</div>
-        <button class="qv-arrow next" id="qvNextBtn" onclick="qvSlide(1)">›</button>
-        <div class="qv-counter" id="qvCounter">1 / 1</div>
+        <button class="qv-arrow next" id="qvNextBtn" onclick="qvSlide(1)" style="display: block;">›</button>
+        <div class="qv-counter" id="qvCounter">4 / 4</div>
       </div>
       <div class="qv-fs-bottom">
         <div class="qv-zoom-bar" style="margin-bottom:8px;">
@@ -1601,9 +1613,15 @@
           <button class="qv-zoom-btn" onclick="changeQvZoom(-0.5)">🔍 Zoom -</button>
           <button class="qv-zoom-btn" onclick="resetQvZoom()">↺ Reset</button>
         </div>
-        <div id="qvPrice" style="font-size:16px; font-weight:800; margin-bottom:8px; text-align:center; color:#fff;"></div>
+        <div id="qvPrice" style="font-size: 16px; font-weight: 800; margin-bottom: 8px; text-align: center; color: rgb(255, 255, 255); display: block;">
+          <div class="qv-price-row">
+            <span class="price-mrp-label">MRP</span><span class="price-mrp">₹4,899</span>
+            <span class="price-now">₹3,899</span>
+            <span class="price-off-badge">20% OFF!</span>
+          </div>
+        </div>
         <div id="qvOosBar" class="oos-status-bar" style="display:none; margin-bottom:4px;">🚫 OUT OF STOCK</div>
-        <div id="qvActionArea">
+        <div id="qvActionArea" style="display: block;">
           <div class="card-actions">
             <button class="btn-cart" id="qvCartBtn">+ CART</button>
             <button class="btn-wa" id="qvWaBtn">WHATSAPP</button>
@@ -1700,52 +1718,6 @@
       </div>
 
       <div class="dash-body">
-        <!-- GitHub Auto-Sync (1-Time Setup for Unlimited HD Photos) -->
-        <div class="section-card" style="border: 2px solid #1565c0; background: #e3f2fd;">
-          <h4 style="color:#0d47a1;">☁️ GitHub Auto-Sync (2,000+ HD Photos — 1-Time Setup)</h4>
-          <p style="font-size:12px; color:#1a237e; margin-bottom:10px; line-height:1.45;">
-            Ek baar apna <b>GitHub Token</b> yahan save kar dein — uske baad jab bhi aap naya product, photo, price ya Out of Stock save karenge, wo <b>apne aap live</b> ho jayega (aur product/photo delete karne par GitHub folder se bhi auto-delete hoga)! Baar-baar <code>index.html</code> download/upload nahi karna padega.
-          </p>
-          <div id="ghSyncStatus" style="font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 8px; background: rgb(255, 255, 255); margin-bottom: 10px; color: rgb(27, 94, 32);">🟢 Connected: mamsladieswear-cyber/Mams-Ladies-Wear (Auto-Sync ON)</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div class="form-group">
-              <label>🔒 GitHub Username (Fixed)</label>
-              <input type="text" id="ghOwnerInput" value="mamsladieswear-cyber" readonly="" style="background:#f1f5f9; color:#334155; font-weight:700; cursor:not-allowed;">
-            </div>
-            <div class="form-group">
-              <label>🔒 Repository Name (Fixed)</label>
-              <input type="text" id="ghRepoInput" value="Mams-Ladies-Wear" readonly="" style="background:#f1f5f9; color:#334155; font-weight:700; cursor:not-allowed;">
-            </div>
-          </div>
-          <div class="form-group">
-            <label>GitHub Personal Access Token (Secret — sirf aapke phone me rahega)</label>
-            <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx ya github_pat_xxxx" value="">
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <button class="btn-primary" style="background:#1565c0;" onclick="saveAndTestGitHub()">🔗 Save &amp; Connect</button>
-            <button class="btn-primary" style="background:#2e7d32;" onclick="manualSyncAllToGitHub()">☁️ Sync All Now</button>
-          </div>
-          <div id="ghProgressMsg" style="font-size: 11.5px; color: rgb(13, 71, 161); margin-top: 8px; font-weight: 600; display: block;">✅ Live sync complete! 1–2 minute me sabhi customers ko dikhega.</div>
-          <!-- Owner-Only GitHub 1 GB Storage Meter -->
-          <div id="ghStorageBox" style="background:#ffffff; border:1px solid #90caf9; border-radius:10px; padding:10px 12px; margin-top:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
-              <span style="font-size:12px; font-weight:800; color:#0d47a1;">💾 GitHub Storage (Sirf Owner ko dikhega)</span>
-              <div style="display:flex; gap:5px;">
-                <button type="button" onclick="fetchGhStorageInfo(true)" style="background:#e3f2fd; color:#0d47a1; border:1px solid #90caf9; border-radius:12px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer;">🔄 Refresh</button>
-                <button type="button" onclick="cleanUnusedGhImages()" style="background:#fff3e0; color:#e65100; border:1px solid #ffcc80; border-radius:12px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer;">🧹 Clean</button>
-              </div>
-            </div>
-            <div style="width:100%; height:10px; background:#e0e0e0; border-radius:99px; overflow:hidden; margin-bottom:6px;">
-              <div id="ghStorageBar" style="width: 0%; height: 100%; background: rgb(46, 125, 50); transition: width 0.3s;"></div>
-            </div>
-            <div id="ghStorageText" style="font-size:11.5px; color:#333; line-height:1.45;">GitHub Token connect hone ke baad yahan dikhega ki 1 GB (~1,024 MB) me kitna bhara hai aur kitna khali hai.</div>
-            <div id="ghStorageMeta" style="font-size:11px; color:#555; margin-top:3px;"></div>
-            <div style="font-size:10.5px; color:#777; margin-top:4px; line-height:1.35;">
-              Note: Product/photo delete karne par live folder se turant hat jati hai; GitHub ka total repo size history ki wajah se kuch der baad update hota hai.
-            </div>
-          </div>
-        </div>
-
         <!-- Publish All Changes (Single Main File) -->
         <div class="publish-card">
           <h4>🚀 Sabhi Customers Ko Live Dikhaayein</h4>
@@ -1969,9 +1941,55 @@
           <h4>📊 Views &amp; Dress Report (This Device)</h4>
           <div class="analytics-box">
             <span>👁️ Total Page Views:</span>
-            <strong id="viewCountDisplay">166</strong>
+            <strong id="viewCountDisplay">178</strong>
           </div>
           <div id="dressStatsList" style="font-size:12.5px; color:#444;"></div>
+        </div>
+
+        <!-- GitHub Auto-Sync (1-Time Setup for Unlimited HD Photos) -->
+        <div class="section-card" style="border: 2px solid #1565c0; background: #e3f2fd;">
+          <h4 style="color:#0d47a1;">☁️ GitHub Auto-Sync (2,000+ HD Photos — 1-Time Setup)</h4>
+          <p style="font-size:12px; color:#1a237e; margin-bottom:10px; line-height:1.45;">
+            Ek baar apna <b>GitHub Token</b> yahan save kar dein — uske baad jab bhi aap naya product, photo, price ya Out of Stock save karenge, wo <b>apne aap live</b> ho jayega (aur product/photo delete karne par GitHub folder se bhi auto-delete hoga)! Baar-baar <code>index.html</code> download/upload nahi karna padega.
+          </p>
+          <div id="ghSyncStatus" style="font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 8px; background: rgb(255, 255, 255); margin-bottom: 10px; color: rgb(27, 94, 32);">🟢 Connected: mamsladieswear-cyber/Mams-Ladies-Wear (Auto-Sync ON)</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group">
+              <label>🔒 GitHub Username (Fixed)</label>
+              <input type="text" id="ghOwnerInput" value="mamsladieswear-cyber" readonly="" style="background:#f1f5f9; color:#334155; font-weight:700; cursor:not-allowed;">
+            </div>
+            <div class="form-group">
+              <label>🔒 Repository Name (Fixed)</label>
+              <input type="text" id="ghRepoInput" value="Mams-Ladies-Wear" readonly="" style="background:#f1f5f9; color:#334155; font-weight:700; cursor:not-allowed;">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>GitHub Personal Access Token (Secret — sirf aapke phone me rahega)</label>
+            <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx ya github_pat_xxxx" value="">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button class="btn-primary" style="background:#1565c0;" onclick="saveAndTestGitHub()">🔗 Save &amp; Connect</button>
+            <button class="btn-primary" style="background:#2e7d32;" onclick="manualSyncAllToGitHub()">☁️ Sync All Now</button>
+          </div>
+          <div id="ghProgressMsg" style="font-size: 11.5px; color: rgb(13, 71, 161); margin-top: 8px; font-weight: 600; display: block;">✅ Live sync complete! 1–2 minute me sabhi customers ko dikhega.</div>
+          <!-- Owner-Only GitHub 1 GB Storage Meter -->
+          <div id="ghStorageBox" style="background:#ffffff; border:1px solid #90caf9; border-radius:10px; padding:10px 12px; margin-top:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+              <span style="font-size:12px; font-weight:800; color:#0d47a1;">💾 GitHub Storage (Sirf Owner ko dikhega)</span>
+              <div style="display:flex; gap:5px;">
+                <button type="button" onclick="fetchGhStorageInfo(true)" style="background:#e3f2fd; color:#0d47a1; border:1px solid #90caf9; border-radius:12px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer;">🔄 Refresh</button>
+                <button type="button" onclick="cleanUnusedGhImages()" style="background:#fff3e0; color:#e65100; border:1px solid #ffcc80; border-radius:12px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer;">🧹 Clean</button>
+              </div>
+            </div>
+            <div style="width:100%; height:10px; background:#e0e0e0; border-radius:99px; overflow:hidden; margin-bottom:6px;">
+              <div id="ghStorageBar" style="width: 0%; height: 100%; background: rgb(46, 125, 50); transition: width 0.3s;"></div>
+            </div>
+            <div id="ghStorageText" style="font-size:11.5px; color:#333; line-height:1.45;">GitHub Token connect hone ke baad yahan dikhega ki 1 GB (~1,024 MB) me kitna bhara hai aur kitna khali hai.</div>
+            <div id="ghStorageMeta" style="font-size:11px; color:#555; margin-top:3px;"></div>
+            <div style="font-size:10.5px; color:#777; margin-top:4px; line-height:1.35;">
+              Note: Product/photo delete karne par live folder se turant hat jati hai; GitHub ka total repo size history ki wajah se kuch der baad update hota hai.
+            </div>
+          </div>
         </div>
 
         <!-- Security: Change 8-Digit Owner PIN -->
@@ -2113,9 +2131,9 @@
     }
 
     /*__MLW_DATA_START__*/
-    const DATA_VERSION = 1798642396431;
-    const DEFAULT_CATEGORIES = ["Bridal Lehenga","Bridal Saree","Salwar Suit","Cotton Suit","Indo-Western","Gown","Peplum","Crop-Top Lehenga","Ready-to-Wear Saree","Kurti-Pant Set","Unstitched Suit","Sarara","Gharara","Kurti Set","Party Wear Kurti Pant"];
-    const DEFAULT_PRODUCTS = [{"id":1798642106643,"cats":["Kurti-Pant Set","Party Wear Kurti Pant"],"name":"PARTY WEAR KURTI PANT","price":3050,"mrp":4099,"likes":518,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798642106643_1798642106733_0.webp","./images/prod_1798642106643_1798642106733_1.webp","./images/prod_1798642106643_1798642106733_2.webp","./images/prod_1798642106643_1798642106733_3.webp","./images/prod_1798642106643_1798642106733_4.webp","./images/prod_1798642106643_1798642123459_5.webp"]},{"id":1798641820976,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KURTI SET","price":1350,"mrp":2350,"likes":577,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798641820976_1798642123459_0.webp","./images/prod_1798641820976_1798642123459_1.webp","./images/prod_1798641820976_1798642123459_2.webp","./images/prod_1798641820976_1798642123459_3.webp","./images/prod_1798641820976_1798642123459_4.webp"]},{"id":1798639005289,"cats":["Kurti-Pant Set"],"name":"KURTI SET","price":1300,"mrp":2350,"likes":536,"views":1,"waClicks":0,"video":"","images":["./images/prod_1798639005289_1798639005330_0.webp","./images/prod_1798639005289_1798639005330_1.webp","./images/prod_1798639005289_1798639005330_2.webp","./images/prod_1798639005289_1798639005330_3.webp","./images/prod_1798639005289_1798639005330_4.webp"]},{"id":1798566136997,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"DRAPE SARAG SAREE","price":3899,"mrp":4899,"likes":560,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798566136997_1798566137045_0.webp","./images/prod_1798566136997_1798566137045_1.webp","./images/prod_1798566136997_1798566137045_2.webp","./images/prod_1798566136997_1798566137045_3.webp"]},{"id":1798557440077,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"INDOWESTRN SARARA","price":5599,"mrp":6599,"likes":588,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798557440077_1798560850619_0.jpg","./images/prod_1798557440077_1798560850619_1.jpg","./images/prod_1798557440077_1798560848999_2.jpg","./images/prod_1798557440077_1798560848999_3.jpg"]},{"id":1798557215574,"cats":["Indo-Western"],"name":"INDOWESTRN SARARA","price":3699,"mrp":4699,"likes":533,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798557215574_1798560848999_0.jpg","./images/prod_1798557215574_1798560848999_1.jpg","./images/prod_1798557215574_1798560848999_2.jpg"]},{"id":1798556963764,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":3199,"mrp":4500,"likes":534,"views":2,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798556963764_1798560848999_0.jpg","./images/prod_1798556963764_1798560848999_1.jpg","./images/prod_1798556963764_1798560848999_2.jpg","./images/prod_1798556963764_1798560848999_3.jpg","./images/prod_1798556963764_1798560848999_4.jpg","./images/prod_1798556963764_1798560848999_5.jpg"]},{"id":1798555083821,"cats":["Crop-Top Lehenga"],"name":"CROP TOP LAVENDER","price":9995,"mrp":15995,"likes":529,"views":3,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798555083821_1798560848999_0.jpg","./images/prod_1798555083821_1798560848999_1.jpg","./images/prod_1798555083821_1798560848999_2.jpg","./images/prod_1798555083821_1798560848999_3.jpg","./images/prod_1798555083821_1798560848999_4.jpg","./images/prod_1798555083821_1798560848999_5.jpg","./images/prod_1798555083821_1798560848999_6.jpg"]},{"id":1798488436420,"cats":["Indo-Western","Peplum"],"name":"SALSHA INDOWESTRN SARARA","price":4100,"mrp":5995,"likes":544,"views":1,"waClicks":1,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488436420_1798560848999_0.jpg","./images/prod_1798488436420_1798560848999_1.jpg","./images/prod_1798488436420_1798560848999_2.jpg"]},{"id":1798488328051,"cats":["Indo-Western","Sharara / Gharara"],"name":"SALSHA,INDOWESTRN SARARA","price":5899,"mrp":7500,"likes":505,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488328051_1798560848999_0.jpg","./images/prod_1798488328051_1798560848999_1.jpg"]},{"id":2,"cats":["Bridal Lehenga"],"name":"ROYAL MAROON BRIDAL LEHENGA","price":6499,"mrp":8999,"likes":618,"views":0,"waClicks":0,"video":"","images":["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Bridal+Lehenga"]},{"id":1,"cats":["Bridal Saree"],"name":"BANARASI SILK BRIDAL SAREE","price":3299,"mrp":4599,"likes":542,"views":0,"waClicks":0,"video":"","images":["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Banarasi+Silk+Bridal+Saree"]}];
+    const DATA_VERSION = 1798656491003;
+    const DEFAULT_CATEGORIES = ["Bridal Lehenga","Bridal Saree","Salwar Suit","Cotton Suit","Indo-Western","Gown","Peplum","Crop-Top Lehenga","Ready-to-Wear Saree","Kurti-Pant Set","Unstitched Suit","Sarara","Gharara","Party Wear Kurti Pant"];
+    const DEFAULT_PRODUCTS = [{"id":1798654543713,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KIRTI SET","price":1395,"mrp":2399,"likes":554,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654543713_1798654543762_0.webp","./images/prod_1798654543713_1798654543762_1.webp","./images/prod_1798654543713_1798654543762_2.webp","./images/prod_1798654543713_1798654543762_3.webp","./images/prod_1798654543713_1798654543762_4.webp"]},{"id":1798654423898,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"COTTON KURTA SET","price":1799,"mrp":2599,"likes":513,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654423898_1798654423928_0.webp","./images/prod_1798654423898_1798654423928_1.webp","./images/prod_1798654423898_1798654423928_2.webp","./images/prod_1798654423898_1798654423928_3.webp"]},{"id":1798654353538,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5299,"mrp":6599,"likes":500,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654353538_1798654353602_0.webp","./images/prod_1798654353538_1798654353602_1.webp","./images/prod_1798654353538_1798654353602_2.webp","./images/prod_1798654353538_1798654353602_3.webp","./images/prod_1798654353538_1798654353602_4.webp","./images/prod_1798654353538_1798654353602_5.webp"]},{"id":1798642106643,"cats":["Kurti-Pant Set","Party Wear Kurti Pant"],"name":"PARTY WEAR KURTI PANT","price":3050,"mrp":4099,"likes":518,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798642106643_1798642106733_0.webp","./images/prod_1798642106643_1798642106733_1.webp","./images/prod_1798642106643_1798642106733_2.webp","./images/prod_1798642106643_1798642106733_3.webp","./images/prod_1798642106643_1798642106733_4.webp","./images/prod_1798642106643_1798642123459_5.webp"]},{"id":1798641820976,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KURTI SET","price":1350,"mrp":2350,"likes":577,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798641820976_1798642123459_0.webp","./images/prod_1798641820976_1798642123459_1.webp","./images/prod_1798641820976_1798642123459_2.webp","./images/prod_1798641820976_1798642123459_3.webp","./images/prod_1798641820976_1798642123459_4.webp"]},{"id":1798639005289,"cats":["Kurti-Pant Set"],"name":"KURTI SET","price":1300,"mrp":2350,"likes":536,"views":1,"waClicks":0,"video":"","images":["./images/prod_1798639005289_1798639005330_0.webp","./images/prod_1798639005289_1798639005330_1.webp","./images/prod_1798639005289_1798639005330_2.webp","./images/prod_1798639005289_1798639005330_3.webp","./images/prod_1798639005289_1798639005330_4.webp"]},{"id":1798566136997,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"DRAPE SARAG SAREE","price":3899,"mrp":4899,"likes":560,"views":1,"waClicks":0,"video":"","images":["./images/prod_1798566136997_1798566137045_0.webp","./images/prod_1798566136997_1798566137045_1.webp","./images/prod_1798566136997_1798566137045_2.webp","./images/prod_1798566136997_1798566137045_3.webp"]},{"id":1798557440077,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"INDOWESTRN SARARA","price":5599,"mrp":6599,"likes":588,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798557440077_1798560850619_0.jpg","./images/prod_1798557440077_1798560850619_1.jpg","./images/prod_1798557440077_1798560848999_2.jpg","./images/prod_1798557440077_1798560848999_3.jpg"]},{"id":1798557215574,"cats":["Indo-Western"],"name":"INDOWESTRN SARARA","price":3699,"mrp":4699,"likes":533,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798557215574_1798560848999_0.jpg","./images/prod_1798557215574_1798560848999_1.jpg","./images/prod_1798557215574_1798560848999_2.jpg"]},{"id":1798556963764,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":3199,"mrp":4500,"likes":534,"views":2,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798556963764_1798560848999_0.jpg","./images/prod_1798556963764_1798560848999_1.jpg","./images/prod_1798556963764_1798560848999_2.jpg","./images/prod_1798556963764_1798560848999_3.jpg","./images/prod_1798556963764_1798560848999_4.jpg","./images/prod_1798556963764_1798560848999_5.jpg"]},{"id":1798555083821,"cats":["Crop-Top Lehenga"],"name":"CROP TOP LAVENDER","price":9995,"mrp":15995,"likes":529,"views":3,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798555083821_1798560848999_0.jpg","./images/prod_1798555083821_1798560848999_1.jpg","./images/prod_1798555083821_1798560848999_2.jpg","./images/prod_1798555083821_1798560848999_3.jpg","./images/prod_1798555083821_1798560848999_4.jpg","./images/prod_1798555083821_1798560848999_5.jpg","./images/prod_1798555083821_1798560848999_6.jpg"]},{"id":1798488436420,"cats":["Indo-Western","Peplum"],"name":"SALSHA INDOWESTRN SARARA","price":4100,"mrp":5995,"likes":544,"views":1,"waClicks":1,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488436420_1798560848999_0.jpg","./images/prod_1798488436420_1798560848999_1.jpg","./images/prod_1798488436420_1798560848999_2.jpg"]},{"id":1798488328051,"cats":["Indo-Western","Sharara / Gharara"],"name":"SALSHA,INDOWESTRN SARARA","price":5899,"mrp":7500,"likes":505,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488328051_1798560848999_0.jpg","./images/prod_1798488328051_1798560848999_1.jpg"]},{"id":2,"cats":["Bridal Lehenga"],"name":"ROYAL MAROON BRIDAL LEHENGA","price":6499,"mrp":8999,"likes":618,"views":0,"waClicks":0,"video":"","images":["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Bridal+Lehenga"]},{"id":1,"cats":["Bridal Saree"],"name":"BANARASI SILK BRIDAL SAREE","price":3299,"mrp":4599,"likes":542,"views":0,"waClicks":0,"video":"","images":["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Banarasi+Silk+Bridal+Saree"]}];
     const DEFAULT_SETTINGS = {"primary":"#000000","bgColor":"#ff00ff","dashHeader":"#0000ff","dashBg":"#00ff00","font":"Arial, Helvetica, sans-serif","banner":"New Bridal & Festive Collection Available | Order Directly on WhatsApp: 9835851396","customNote":"✨ Welcome to Mam's Ladies Wear — Bridal Lehenga, Party Saree, Sharara & Designer Suits!","mapLink":"https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004","pin":"12345678","logo":""};
     /*__MLW_DATA_END__*/
 
@@ -2427,9 +2445,10 @@
               `}
               ${isOwnerLoggedIn ? `
                 <div class="owner-card-actions">
-                  <button class="btn-card-stock ${isOos ? 'is-oos' : ''}" onclick="toggleOutOfStock(${p.id})">${isOos ? '✅ In Stock' : '🚫 Out Stock'}</button>
+                  <button class="btn-card-stock ${isOos ? 'is-oos' : ''}" onclick="toggleOutOfStock(${p.id})">${isOos ? '✅ In' : '🚫 Out'}</button>
+                  <button class="btn-card-copy" onclick="copyProduct(${p.id})">📋 Copy</button>
                   <button class="btn-card-edit" onclick="openEditProduct(${p.id})">✏️ Edit</button>
-                  <button class="btn-card-delete" onclick="confirmDeleteProduct(${p.id})">🗑️ Delete</button>
+                  <button class="btn-card-delete" onclick="confirmDeleteProduct(${p.id})">🗑️ Del</button>
                 </div>
               ` : ""}
             </div>
@@ -2935,7 +2954,8 @@
               <span style="overflow:hidden; text-overflow:ellipsis;"><strong>${p.name}</strong> (₹${p.price})<br/><small style="color:#666;">${getProductCats(p).join(", ")}</small></span>
             </div>
             <div style="display:flex; gap:4px; flex-shrink:0;">
-              <button class="btn-card-stock ${p.outOfStock ? 'is-oos' : ''}" style="padding:5px 6px; font-size:11px;" onclick="toggleOutOfStock(${p.id})">${p.outOfStock ? 'In Stock' : 'Out Stock'}</button>
+              <button class="btn-card-stock ${p.outOfStock ? 'is-oos' : ''}" style="padding:5px 6px; font-size:11px;" onclick="toggleOutOfStock(${p.id})">${p.outOfStock ? 'In' : 'Out'}</button>
+              <button class="btn-card-copy" style="padding:5px 6px; font-size:11px;" onclick="copyProduct(${p.id})">Copy</button>
               <button class="btn-card-edit" style="padding:5px 7px; font-size:11px;" onclick="openEditProduct(${p.id})">Edit</button>
               <button class="btn-del" style="padding:5px 7px; font-size:11px;" onclick="confirmDeleteProduct(${p.id})">Del</button>
             </div>
@@ -2970,6 +2990,36 @@
     // Edit Product Modal Logic
     let editingImages = [];
     let removedEditPhotos = [];
+
+    function copyProduct(id) {
+      const orig = products.find(x => x.id === id);
+      if (!orig) return;
+      const newId = Date.now();
+      const copied = {
+        id: newId,
+        cats: Array.isArray(orig.cats) ? [...orig.cats] : (orig.cat ? [orig.cat] : []),
+        name: orig.name,
+        price: orig.price,
+        mrp: orig.mrp || orig.price,
+        likes: 500 + Math.floor(Math.random() * 90),
+        views: 0,
+        waClicks: 0,
+        video: orig.video || "",
+        outOfStock: !!orig.outOfStock,
+        images: Array.isArray(orig.images) ? [...orig.images] : []
+      };
+      products.unshift(copied);
+      saveProductsToDB().then(() => {
+        renderAdminList();
+        renderDressStats();
+        renderMainView();
+        renderGhCatalogCount();
+        openEditProduct(newId);
+      }).catch(() => {
+        products.shift();
+        alert("Copy karne me dikkat aayi! Phone storage check karein.");
+      });
+    }
 
     function openEditProduct(id) {
       const p = products.find(x => x.id === id);
