@@ -1494,29 +1494,48 @@
     }
 
 
-    /* 🎤 Voice Message Button (Header) */
-    .voice-msg-btn {
+    /* Voice Message Button (Header - Stacked Play/Voice) */
+    .voice-wrap {
       display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .voice-wrap.visible { display: flex; }
+    .voice-msg-btn {
+      display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 1px;
       background: #fff3e0;
       color: #e65100;
       border: 1.5px solid #ffb74d;
-      border-radius: 22px;
-      padding: 7px 12px;
-      font-size: 12px;
+      border-radius: 14px;
+      padding: 5px 12px;
+      font-size: 11px;
+      line-height: 1.1;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 2px 6px rgba(230,81,0,0.15);
     }
-    .voice-msg-btn.visible { display: inline-flex; }
     .voice-msg-btn.playing {
       background: #e65100;
       color: #fff;
       border-color: #bf360c;
       animation: pulseVoice 1.2s infinite;
+    }
+    .voice-sub-note {
+      font-size: 9.5px;
+      line-height: 1.15;
+      color: #555;
+      font-weight: 600;
+      max-width: 96px;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     @keyframes pulseVoice {
       0%, 100% { transform: scale(1); }
@@ -1651,9 +1670,13 @@
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <button class="voice-msg-btn" id="headerVoiceBtn" onclick="toggleVoiceMessage()" title="Owner Voice Message">
-          <span id="headerVoiceIcon">🎤</span> <span id="headerVoiceLabel">Sunें</span>
-        </button>
+        <div class="voice-wrap" id="headerVoiceWrap">
+          <button class="voice-msg-btn" id="headerVoiceBtn" onclick="toggleVoiceMessage()" title="Owner Voice Message">
+            <span id="headerVoiceAction">▶ Play</span>
+            <span id="headerVoiceLabel">Voice</span>
+          </button>
+          <div class="voice-sub-note" id="headerVoiceNote" style="display:none;"></div>
+        </div>
         <button class="cart-btn" onclick="openCart()">
           🛒 CART <span class="cart-badge" id="cartCount">0</span>
         </button>
@@ -2000,6 +2023,10 @@
           <input type="file" id="voiceFileInput" accept="audio/*" style="display:none;" onchange="handleVoiceFileUpload(this)">
           <div id="voiceRecStatus" style="font-size:11.5px; color:#e65100; font-weight:700; margin-bottom:6px; display:none;"></div>
           <audio id="dashVoicePreview" controls style="width:100%; margin-bottom:8px; display:none;"></audio>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label>Voice Button ke neeche chhota note (Optional — bahar dikhega)</label>
+            <input type="text" id="voiceSubNoteInput" maxlength="28" placeholder="e.g. Eid Offer / New Stock">
+          </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <button type="button" class="btn-primary" style="background:#2e7d32;" onclick="saveVoiceMessage()">💾 Save Voice</button>
             <button type="button" class="btn-del" style="padding:10px;" onclick="deleteVoiceMessage()">🗑️ Delete Voice</button>
@@ -2540,6 +2567,7 @@
       if (typeof settings.customNote !== "string") settings.customNote = DEFAULT_SETTINGS.customNote;
       if (typeof settings.logo !== "string") settings.logo = "";
       if (typeof settings.voiceMsg !== "string") settings.voiceMsg = "";
+      if (typeof settings.voiceSubNote !== "string") settings.voiceSubNote = "";
       if (!Array.isArray(settings.shopPhotos)) settings.shopPhotos = ["", "", ""];
       while (settings.shopPhotos.length < 3) settings.shopPhotos.push("");
     }
@@ -3588,17 +3616,33 @@
     let _pendingVoiceData = "";
 
     function applyVoiceMessageUI() {
+      const wrap = document.getElementById("headerVoiceWrap");
       const btn = document.getElementById("headerVoiceBtn");
+      const action = document.getElementById("headerVoiceAction");
+      const noteEl = document.getElementById("headerVoiceNote");
       const audio = document.getElementById("ownerVoiceAudio");
-      if (!btn || !audio) return;
+      if (!wrap || !btn || !audio) return;
       if (settings.voiceMsg && settings.voiceMsg.trim() !== "") {
-        btn.classList.add("visible");
+        wrap.classList.add("visible");
         if (audio.src !== settings.voiceMsg) {
           audio.src = settings.voiceMsg;
         }
+        if (noteEl) {
+          const txt = (settings.voiceSubNote || "").trim();
+          if (txt) {
+            noteEl.textContent = txt;
+            noteEl.style.display = "block";
+          } else {
+            noteEl.textContent = "";
+            noteEl.style.display = "none";
+          }
+        }
+        if (action && audio.paused) action.textContent = "▶ Play";
       } else {
-        btn.classList.remove("visible");
+        wrap.classList.remove("visible");
         btn.classList.remove("playing");
+        if (action) action.textContent = "▶ Play";
+        if (noteEl) { noteEl.textContent = ""; noteEl.style.display = "none"; }
         audio.pause();
         audio.src = "";
       }
@@ -3606,33 +3650,31 @@
 
     function toggleVoiceMessage() {
       const btn = document.getElementById("headerVoiceBtn");
-      const icon = document.getElementById("headerVoiceIcon");
-      const label = document.getElementById("headerVoiceLabel");
+      const action = document.getElementById("headerVoiceAction");
       const audio = document.getElementById("ownerVoiceAudio");
       if (!audio || !settings.voiceMsg) return;
       if (audio.paused) {
         audio.play().then(() => {
           btn.classList.add("playing");
-          icon.textContent = "⏸️";
-          label.textContent = "Pause";
+          if (action) action.textContent = "⏸ Pause";
         }).catch(() => {
           alert("Audio play nahi hua. Dobara tap karein.");
         });
       } else {
         audio.pause();
         btn.classList.remove("playing");
-        icon.textContent = "🎤";
-        label.textContent = "Sunें";
+        if (action) action.textContent = "▶ Play";
       }
       audio.onended = () => {
         btn.classList.remove("playing");
-        icon.textContent = "🎤";
-        label.textContent = "Sunें";
+        if (action) action.textContent = "▶ Play";
       };
     }
 
     function refreshDashVoicePreview() {
       const prev = document.getElementById("dashVoicePreview");
+      const noteInp = document.getElementById("voiceSubNoteInput");
+      if (noteInp) noteInp.value = settings.voiceSubNote || "";
       if (!prev) return;
       const src = _pendingVoiceData || settings.voiceMsg || "";
       if (src) {
@@ -3703,20 +3745,25 @@
     }
 
     function saveVoiceMessage() {
-      if (!_pendingVoiceData) {
+      const noteInp = document.getElementById("voiceSubNoteInput");
+      const nextNote = noteInp ? noteInp.value.trim() : (settings.voiceSubNote || "");
+      if (!_pendingVoiceData && !settings.voiceMsg) {
         alert("Pehle naya voice message record karein ya audio file upload karein!");
         return;
       }
-      const oldPath = extractGhImagePath(settings.voiceMsg);
-      settings.voiceMsg = _pendingVoiceData;
-      _pendingVoiceData = "";
+      const oldPath = _pendingVoiceData ? extractGhImagePath(settings.voiceMsg) : null;
+      if (_pendingVoiceData) {
+        settings.voiceMsg = _pendingVoiceData;
+        _pendingVoiceData = "";
+      }
+      settings.voiceSubNote = nextNote;
       saveSettingsToDB().then(() => {
         applyVoiceMessageUI();
         refreshDashVoicePreview();
         if (getGhConfig().token) {
           syncCatalogToGitHub("Update Voice Message", true, oldPath ? [oldPath] : []);
         } else {
-          alert("✅ Voice Message save ho gaya!");
+          alert("✅ Voice Message & note save ho gaya!");
         }
       });
     }
