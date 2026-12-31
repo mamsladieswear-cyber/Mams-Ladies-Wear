@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--primary: #000000; --bg-color: #ff00ff; --dash-header: #0000ff; --dash-bg: #00ff00; --font-family: Arial, Helvetica, sans-serif;"><head>
+<html lang="en" style="--primary: #c20000; --bg-color: #ffffff; --dash-header: #007506; --dash-bg: #ffffff; --font-family: Arial, Helvetica, sans-serif;"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#d81b9c">
@@ -1427,8 +1427,42 @@
     }
 
     .owner-card-actions {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .btn-card-hide {
+      background: #eceff1;
+      color: #37474f;
+      border: 1.5px solid #b0bec5;
+      border-radius: 8px;
+      padding: 8px 2px;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .btn-card-hide.is-hidden {
+      background: #e0f2f1;
+      color: #00695c;
+      border-color: #80cbc4;
+    }
+
+    .hidden-badge-overlay {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(55, 71, 79, 0.92);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.4px;
+      z-index: 4;
+      pointer-events: none;
+      white-space: nowrap;
     }
 
     .btn-card-copy {
@@ -1459,6 +1493,126 @@
       border-color: #a5d6a7;
     }
 
+
+    /* 🎤 Voice Message Button (Header) */
+    .voice-msg-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: #fff3e0;
+      color: #e65100;
+      border: 1.5px solid #ffb74d;
+      border-radius: 22px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(230,81,0,0.15);
+    }
+    .voice-msg-btn.visible { display: inline-flex; }
+    .voice-msg-btn.playing {
+      background: #e65100;
+      color: #fff;
+      border-color: #bf360c;
+      animation: pulseVoice 1.2s infinite;
+    }
+    @keyframes pulseVoice {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* 🏪 3 Vertical Shop Photos Gallery (Above Footer) */
+    .shop-gallery-section {
+      display: none;
+      max-width: 1100px;
+      margin: 20px auto 0;
+      padding: 0 14px;
+    }
+    .shop-gallery-section.visible { display: block; }
+    .shop-gallery-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .shop-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .shop-photo-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #eee;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      cursor: pointer;
+    }
+    .shop-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shop-photo-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .shop-photo-overlay.open { display: flex; }
+    .shop-photo-overlay img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+    .shop-photo-overlay-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .shop-dash-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .shop-dash-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: #fafafa;
+      border: 1px dashed #ccc;
+      border-radius: 8px;
+      padding: 6px;
+    }
+    .shop-dash-slot img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #eee;
+    }
   </style>
 </head>
 <body>
@@ -1496,9 +1650,14 @@
           <div class="logo-app-name"><span class="mams-script mams-app-word">Mam's</span>App</div>
         </div>
       </div>
-      <button class="cart-btn" onclick="openCart()">
-        🛒 CART <span class="cart-badge" id="cartCount">0</span>
-      </button>
+      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+        <button class="voice-msg-btn" id="headerVoiceBtn" onclick="toggleVoiceMessage()" title="Owner Voice Message">
+          <span id="headerVoiceIcon">🎤</span> <span id="headerVoiceLabel">Sunें</span>
+        </button>
+        <button class="cart-btn" onclick="openCart()">
+          🛒 CART <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
     </div>
 
     <!-- Side-by-Side Buttons (Full Width) -->
@@ -1527,6 +1686,21 @@
   <div class="view-bar" id="viewBar"></div>
 
   <main id="mainContent"></main>
+
+  <!-- 🏪 3 Vertical Shop Photos Gallery -->
+  <section class="shop-gallery-section" id="shopGallerySection">
+    <div class="shop-gallery-title">🏪 Our Shop — Mam's Ladies Wear, Patna</div>
+    <div class="shop-gallery-grid" id="shopGalleryGrid"></div>
+  </section>
+
+  <!-- Full-Screen Shop Photo Viewer -->
+  <div class="shop-photo-overlay" id="shopPhotoModal" onclick="closeShopPhotoModal()">
+    <button class="shop-photo-overlay-close" onclick="closeShopPhotoModal()">✕</button>
+    <img id="shopPhotoModalImg" src="" alt="Mam's Ladies Wear Shop" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- Hidden Audio Player for Voice Message -->
+  <audio id="ownerVoiceAudio" preload="none"></audio>
 
   <footer>
     <div class="footer-brand"><span class="mams-script mams-footer-word">Mam's</span><span>LADIES WEAR</span></div>
@@ -1656,14 +1830,89 @@
         <h3>✏️ Edit Product</h3>
         <button class="close-btn" style="background:#f0f0f0; color:#222;" onclick="closeModal('editProductModal')">✕</button>
       </div>
-      <input type="hidden" id="editProdId">
+      <input type="hidden" id="editProdId" value="1798725265675">
       <div class="form-group">
         <label>Product Name</label>
         <input type="text" id="editPName" placeholder="Product Name">
       </div>
       <div class="form-group">
         <label>Categories (Tick ☑️ karein)</label>
-        <div class="cat-checkbox-grid" id="editPCatCheckboxes"></div>
+        <div class="cat-checkbox-grid" id="editPCatCheckboxes">
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Bridal Lehenga">
+          <span>Bridal Lehenga</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Bridal Saree">
+          <span>Bridal Saree</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Salwar Suit">
+          <span>Salwar Suit</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Cotton Suit">
+          <span>Cotton Suit</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Indo-Western" checked="">
+          <span>Indo-Western</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Gown">
+          <span>Gown</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Peplum">
+          <span>Peplum</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Crop-Top Lehenga">
+          <span>Crop-Top Lehenga</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Ready-to-Wear Saree">
+          <span>Ready-to-Wear Saree</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Kurti-Pant Set">
+          <span>Kurti-Pant Set</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Unstitched Suit">
+          <span>Unstitched Suit</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Sarara" checked="">
+          <span>Sarara</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Gharara">
+          <span>Gharara</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Kurti Set">
+          <span>Kurti Set</span>
+        </label>
+      
+        <label class="cat-check-item">
+          <input type="checkbox" name="editProdCatCheck" value="Party Wear Kurti Pant">
+          <span>Party Wear Kurti Pant</span>
+        </label>
+      </div>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="form-group">
@@ -1677,7 +1926,7 @@
       </div>
       <div class="form-group">
         <label>Current Photos (Hatane ke liye × dabayein)</label>
-        <div class="edit-photo-grid" id="editCurrentPhotos"></div>
+        <div class="edit-photo-grid" id="editCurrentPhotos"><span style="font-size:12px; color:#777;">Koi purani photo nahi bachi. Neeche se nayi photo select karein.</span></div>
       </div>
       <div class="form-group">
         <label>Add / Replace Photos (Nayi photo select karein)</label>
@@ -1736,6 +1985,51 @@
             </div>
           </div>
           <button class="btn-primary" onclick="updateAppLogo()">Save New App Logo</button>
+        </div>
+
+        <!-- 🎤 Voice Message (Audio Notice) -->
+        <div class="section-card">
+          <h4>🎤 Voice Message (Audio Notice)</h4>
+          <p style="font-size:12px; color:#555; margin-bottom:8px; line-height:1.4;">
+            1 minute tak ka koi bhi voice message <b>seedhe record</b> karein ya phone se <b>audio file upload</b> karein. Customers ko upar kone me 🎤 button dikhega.
+          </p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+            <button type="button" class="btn-primary" id="btnRecordVoice" style="background:#e65100;" onclick="toggleRecordVoice()">🎙️ Start Record</button>
+            <button type="button" class="btn-primary" style="background:#455a64;" onclick="document.getElementById('voiceFileInput').click()">📁 Upload Audio</button>
+          </div>
+          <input type="file" id="voiceFileInput" accept="audio/*" style="display:none;" onchange="handleVoiceFileUpload(this)">
+          <div id="voiceRecStatus" style="font-size:11.5px; color:#e65100; font-weight:700; margin-bottom:6px; display:none;"></div>
+          <audio id="dashVoicePreview" controls style="width:100%; margin-bottom:8px; display:none;"></audio>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="btn-primary" style="background:#2e7d32;" onclick="saveVoiceMessage()">💾 Save Voice</button>
+            <button type="button" class="btn-del" style="padding:10px;" onclick="deleteVoiceMessage()">🗑️ Delete Voice</button>
+          </div>
+        </div>
+
+        <!-- 🏪 3 Vertical Shop Photos -->
+        <div class="section-card">
+          <h4>🏪 Shop Photos (3 Vertical Photos)</h4>
+          <p style="font-size:12px; color:#555; margin-bottom:8px; line-height:1.4;">
+            Footer ke upar ek line me <b>3 patli/lambi (vertical) dukan ki photos</b> dikhengi. Kisi bhi slot me photo chun kar <b>Save Shop Photos</b> dabayein.
+          </p>
+          <div class="shop-dash-grid">
+            <div class="shop-dash-slot">
+              <img id="shopPreview0" src="https://via.placeholder.com/180x320/f3f4f6/999?text=Photo+1" alt="Shop 1">
+              <input type="file" id="shopPhotoInput0" accept="image/*" style="width:100%; font-size:10px;">
+              <button type="button" class="btn-del" style="padding:3px 7px; font-size:10px; width:100%;" onclick="clearShopPhotoSlot(0)">Hataayein</button>
+            </div>
+            <div class="shop-dash-slot">
+              <img id="shopPreview1" src="https://via.placeholder.com/180x320/f3f4f6/999?text=Photo+2" alt="Shop 2">
+              <input type="file" id="shopPhotoInput1" accept="image/*" style="width:100%; font-size:10px;">
+              <button type="button" class="btn-del" style="padding:3px 7px; font-size:10px; width:100%;" onclick="clearShopPhotoSlot(1)">Hataayein</button>
+            </div>
+            <div class="shop-dash-slot">
+              <img id="shopPreview2" src="https://via.placeholder.com/180x320/f3f4f6/999?text=Photo+3" alt="Shop 3">
+              <input type="file" id="shopPhotoInput2" accept="image/*" style="width:100%; font-size:10px;">
+              <button type="button" class="btn-del" style="padding:3px 7px; font-size:10px; width:100%;" onclick="clearShopPhotoSlot(2)">Hataayein</button>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" onclick="saveShopPhotos()">💾 Save Shop Photos</button>
         </div>
 
         <!-- Add / Manage Categories (Fixed Full-Width Button) -->
@@ -1941,7 +2235,7 @@
           <h4>📊 Views &amp; Dress Report (This Device)</h4>
           <div class="analytics-box">
             <span>👁️ Total Page Views:</span>
-            <strong id="viewCountDisplay">189</strong>
+            <strong id="viewCountDisplay">191</strong>
           </div>
           <div id="dressStatsList" style="font-size:12.5px; color:#444;"></div>
         </div>
@@ -2131,10 +2425,10 @@
     }
 
     /*__MLW_DATA_START__*/
-    const DATA_VERSION = 1798706103261;
-    const DEFAULT_CATEGORIES = ["Bridal Lehenga","Bridal Saree","Salwar Suit","Cotton Suit","Indo-Western","Gown","Peplum","Crop-Top Lehenga","Ready-to-Wear Saree","Kurti-Pant Set","Unstitched Suit","Sarara","Gharara","Kurti Set","Party Wear Kurti Pant"];
-    const DEFAULT_PRODUCTS = [{"id":1798705616237,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":5299,"mrp":6599,"likes":555,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","outOfStock":false,"images":["./images/prod_1798705505513_1798705572995_0.webp","./images/prod_1798705505513_1798705572995_1.webp","./images/prod_1798705505513_1798705572995_2.webp","./images/prod_1798705616237_1798705628923_3.webp","./images/prod_1798705616237_1798705628923_4.webp","./images/prod_1798705616237_1798705628923_5.webp"]},{"id":1798705505513,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":4299,"mrp":6599,"likes":546,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","outOfStock":false,"images":["./images/prod_1798705505513_1798705572995_0.webp","./images/prod_1798705505513_1798705572995_1.webp","./images/prod_1798705505513_1798705572995_2.webp"]},{"id":1798703361827,"cats":["Indo-Western"],"name":"BLOUSE SARARA INDOWESTRN","price":3599,"mrp":4599,"likes":504,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798703361827_1798703533926_0.webp","./images/prod_1798703361827_1798703533926_1.webp","./images/prod_1798703361827_1798703533926_2.webp"]},{"id":1798703248806,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5899,"mrp":7599,"likes":519,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798703248806_1798703278388_0.webp","./images/prod_1798703248806_1798703278388_1.webp","./images/prod_1798703248806_1798703278388_2.webp"]},{"id":1798657346368,"cats":["Gown","Peplum"],"name":"PAKISTANI GOWN LAHENGA","price":8599,"mrp":12599,"likes":518,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798657346368_1798657346400_0.webp"]},{"id":1798656813740,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KIRTI SET","price":1395,"mrp":2399,"likes":503,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798656813740_1798656832990_0.webp","./images/prod_1798656813740_1798656832990_1.webp","./images/prod_1798656813740_1798656832990_2.webp","./images/prod_1798656813740_1798656832990_3.webp","./images/prod_1798656813740_1798656832990_4.webp"]},{"id":1798654543713,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KIRTI SET","price":1395,"mrp":2399,"likes":554,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654543713_1798654543762_0.webp","./images/prod_1798654543713_1798654543762_1.webp","./images/prod_1798654543713_1798654543762_2.webp","./images/prod_1798654543713_1798654543762_3.webp","./images/prod_1798654543713_1798654543762_4.webp"]},{"id":1798654423898,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"COTTON KURTA SET","price":1799,"mrp":2599,"likes":513,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654423898_1798654423928_0.webp","./images/prod_1798654423898_1798654423928_1.webp","./images/prod_1798654423898_1798654423928_2.webp","./images/prod_1798654423898_1798654423928_3.webp"]},{"id":1798654353538,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5299,"mrp":6599,"likes":500,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654353538_1798654353602_0.webp","./images/prod_1798654353538_1798654353602_1.webp","./images/prod_1798654353538_1798654353602_2.webp","./images/prod_1798654353538_1798654353602_3.webp","./images/prod_1798654353538_1798654353602_4.webp","./images/prod_1798654353538_1798654353602_5.webp"]},{"id":1798642106643,"cats":["Kurti-Pant Set","Party Wear Kurti Pant"],"name":"PARTY WEAR KURTI PANT","price":3050,"mrp":4099,"likes":518,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798642106643_1798642106733_0.webp","./images/prod_1798642106643_1798642106733_1.webp","./images/prod_1798642106643_1798642106733_2.webp","./images/prod_1798642106643_1798642106733_3.webp","./images/prod_1798642106643_1798642106733_4.webp","./images/prod_1798642106643_1798642123459_5.webp"]},{"id":1798641820976,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KURTI SET","price":1350,"mrp":2350,"likes":577,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798641820976_1798642123459_0.webp","./images/prod_1798641820976_1798642123459_1.webp","./images/prod_1798641820976_1798642123459_2.webp","./images/prod_1798641820976_1798642123459_3.webp","./images/prod_1798641820976_1798642123459_4.webp"]},{"id":1798639005289,"cats":["Kurti-Pant Set"],"name":"KURTI SET","price":1300,"mrp":2350,"likes":536,"views":1,"waClicks":0,"video":"","images":["./images/prod_1798639005289_1798639005330_0.webp","./images/prod_1798639005289_1798639005330_1.webp","./images/prod_1798639005289_1798639005330_2.webp","./images/prod_1798639005289_1798639005330_3.webp","./images/prod_1798639005289_1798639005330_4.webp"]},{"id":1798566136997,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"DRAPE SARAG SAREE","price":3899,"mrp":4899,"likes":560,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798566136997_1798566137045_0.webp","./images/prod_1798566136997_1798566137045_1.webp","./images/prod_1798566136997_1798566137045_2.webp","./images/prod_1798566136997_1798566137045_3.webp"]},{"id":1798557440077,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"INDOWESTRN SARARA","price":5599,"mrp":6599,"likes":588,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798557440077_1798560850619_0.jpg","./images/prod_1798557440077_1798560850619_1.jpg","./images/prod_1798557440077_1798560848999_2.jpg","./images/prod_1798557440077_1798560848999_3.jpg"]},{"id":1798557215574,"cats":["Indo-Western"],"name":"INDOWESTRN SARARA","price":3699,"mrp":4699,"likes":533,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798557215574_1798560848999_0.jpg","./images/prod_1798557215574_1798560848999_1.jpg","./images/prod_1798557215574_1798560848999_2.jpg"]},{"id":1798556963764,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":3199,"mrp":4500,"likes":534,"views":2,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798556963764_1798560848999_0.jpg","./images/prod_1798556963764_1798560848999_1.jpg","./images/prod_1798556963764_1798560848999_2.jpg","./images/prod_1798556963764_1798560848999_3.jpg","./images/prod_1798556963764_1798560848999_4.jpg","./images/prod_1798556963764_1798560848999_5.jpg"]},{"id":1798555083821,"cats":["Crop-Top Lehenga"],"name":"CROP TOP LAVENDER","price":9995,"mrp":15995,"likes":529,"views":3,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798555083821_1798560848999_0.jpg","./images/prod_1798555083821_1798560848999_1.jpg","./images/prod_1798555083821_1798560848999_2.jpg","./images/prod_1798555083821_1798560848999_3.jpg","./images/prod_1798555083821_1798560848999_4.jpg","./images/prod_1798555083821_1798560848999_5.jpg","./images/prod_1798555083821_1798560848999_6.jpg"]},{"id":1798488436420,"cats":["Indo-Western","Peplum"],"name":"SALSHA INDOWESTRN SARARA","price":4100,"mrp":5995,"likes":544,"views":1,"waClicks":1,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488436420_1798560848999_0.jpg","./images/prod_1798488436420_1798560848999_1.jpg","./images/prod_1798488436420_1798560848999_2.jpg"]},{"id":1798488328051,"cats":["Indo-Western","Sharara / Gharara"],"name":"SALSHA,INDOWESTRN SARARA","price":5899,"mrp":7500,"likes":505,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488328051_1798560848999_0.jpg","./images/prod_1798488328051_1798560848999_1.jpg"]},{"id":2,"cats":["Bridal Lehenga"],"name":"ROYAL MAROON BRIDAL LEHENGA","price":6499,"mrp":8999,"likes":618,"views":0,"waClicks":0,"video":"","images":["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Bridal+Lehenga"]},{"id":1,"cats":["Bridal Saree"],"name":"BANARASI SILK BRIDAL SAREE","price":3299,"mrp":4599,"likes":542,"views":0,"waClicks":0,"video":"","images":["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Banarasi+Silk+Bridal+Saree"]}];
-    const DEFAULT_SETTINGS = {"primary":"#000000","bgColor":"#ff00ff","dashHeader":"#0000ff","dashBg":"#00ff00","font":"Arial, Helvetica, sans-serif","banner":"New Bridal & Festive Collection Available | Order Directly on WhatsApp: 9835851396","customNote":"✨ Welcome to Mam's Ladies Wear — Bridal Lehenga, Party Saree, Sharara & Designer Suits!","mapLink":"https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004","pin":"12345678","logo":""};
+    const DATA_VERSION = 1798727101057;
+    const DEFAULT_CATEGORIES = ["Bridal Lehenga","Bridal Saree","Salwar Suit","Cotton Suit","Indo-Western","Gown","Peplum","Crop-Top Lehenga","Ready-to-Wear Saree","Kurti-Pant Set","Unstitched Suit","Sarara","Party Wear Kurti Pant"];
+    const DEFAULT_PRODUCTS = [{"id":1798725265675,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5299,"mrp":7599,"likes":573,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798725265675_1798725285114_0.webp","./images/prod_1798725265675_1798725285114_1.webp","./images/prod_1798725265675_1798725285114_2.webp"]},{"id":1798705616237,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":5299,"mrp":6599,"likes":555,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","outOfStock":false,"images":["./images/prod_1798705505513_1798705572995_0.webp","./images/prod_1798705505513_1798705572995_1.webp","./images/prod_1798705505513_1798705572995_2.webp","./images/prod_1798705616237_1798705628923_3.webp","./images/prod_1798705616237_1798705628923_4.webp","./images/prod_1798705616237_1798705628923_5.webp"]},{"id":1798705505513,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":4299,"mrp":6599,"likes":546,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","outOfStock":false,"images":["./images/prod_1798705505513_1798705572995_0.webp","./images/prod_1798705505513_1798705572995_1.webp","./images/prod_1798705505513_1798705572995_2.webp"]},{"id":1798703361827,"cats":["Indo-Western"],"name":"BLOUSE SARARA INDOWESTRN","price":3599,"mrp":4599,"likes":504,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798703361827_1798703533926_0.webp","./images/prod_1798703361827_1798703533926_1.webp","./images/prod_1798703361827_1798703533926_2.webp"]},{"id":1798703248806,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5899,"mrp":7599,"likes":519,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798703248806_1798703278388_0.webp","./images/prod_1798703248806_1798703278388_1.webp","./images/prod_1798703248806_1798703278388_2.webp"]},{"id":1798657346368,"cats":["Gown","Peplum"],"name":"PAKISTANI GOWN LAHENGA","price":8599,"mrp":12599,"likes":518,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798657346368_1798657346400_0.webp"]},{"id":1798656813740,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KIRTI SET","price":1395,"mrp":2399,"likes":503,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798656813740_1798656832990_0.webp","./images/prod_1798656813740_1798656832990_1.webp","./images/prod_1798656813740_1798656832990_2.webp","./images/prod_1798656813740_1798656832990_3.webp","./images/prod_1798656813740_1798656832990_4.webp"]},{"id":1798654543713,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KIRTI SET","price":1395,"mrp":2399,"likes":554,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654543713_1798654543762_0.webp","./images/prod_1798654543713_1798654543762_1.webp","./images/prod_1798654543713_1798654543762_2.webp","./images/prod_1798654543713_1798654543762_3.webp","./images/prod_1798654543713_1798654543762_4.webp"]},{"id":1798654423898,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"COTTON KURTA SET","price":1799,"mrp":2599,"likes":513,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654423898_1798654423928_0.webp","./images/prod_1798654423898_1798654423928_1.webp","./images/prod_1798654423898_1798654423928_2.webp","./images/prod_1798654423898_1798654423928_3.webp"]},{"id":1798654353538,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5299,"mrp":6599,"likes":500,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654353538_1798654353602_0.webp","./images/prod_1798654353538_1798654353602_1.webp","./images/prod_1798654353538_1798654353602_2.webp","./images/prod_1798654353538_1798654353602_3.webp","./images/prod_1798654353538_1798654353602_4.webp","./images/prod_1798654353538_1798654353602_5.webp"]},{"id":1798642106643,"cats":["Kurti-Pant Set","Party Wear Kurti Pant"],"name":"PARTY WEAR KURTI PANT","price":3050,"mrp":4099,"likes":518,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798642106643_1798642106733_0.webp","./images/prod_1798642106643_1798642106733_1.webp","./images/prod_1798642106643_1798642106733_2.webp","./images/prod_1798642106643_1798642106733_3.webp","./images/prod_1798642106643_1798642106733_4.webp","./images/prod_1798642106643_1798642123459_5.webp"]},{"id":1798641820976,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KURTI SET","price":1350,"mrp":2350,"likes":577,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798641820976_1798642123459_0.webp","./images/prod_1798641820976_1798642123459_1.webp","./images/prod_1798641820976_1798642123459_2.webp","./images/prod_1798641820976_1798642123459_3.webp","./images/prod_1798641820976_1798642123459_4.webp"]},{"id":1798639005289,"cats":["Kurti-Pant Set"],"name":"KURTI SET","price":1300,"mrp":2350,"likes":536,"views":1,"waClicks":0,"video":"","images":["./images/prod_1798639005289_1798639005330_0.webp","./images/prod_1798639005289_1798639005330_1.webp","./images/prod_1798639005289_1798639005330_2.webp","./images/prod_1798639005289_1798639005330_3.webp","./images/prod_1798639005289_1798639005330_4.webp"]},{"id":1798566136997,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"DRAPE SARAG SAREE","price":3899,"mrp":4899,"likes":560,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798566136997_1798566137045_0.webp","./images/prod_1798566136997_1798566137045_1.webp","./images/prod_1798566136997_1798566137045_2.webp","./images/prod_1798566136997_1798566137045_3.webp"]},{"id":1798557440077,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"INDOWESTRN SARARA","price":5599,"mrp":6599,"likes":588,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798557440077_1798560850619_0.jpg","./images/prod_1798557440077_1798560850619_1.jpg","./images/prod_1798557440077_1798560848999_2.jpg","./images/prod_1798557440077_1798560848999_3.jpg"]},{"id":1798557215574,"cats":["Indo-Western"],"name":"INDOWESTRN SARARA","price":3699,"mrp":4699,"likes":533,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798557215574_1798560848999_0.jpg","./images/prod_1798557215574_1798560848999_1.jpg","./images/prod_1798557215574_1798560848999_2.jpg"]},{"id":1798556963764,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":3199,"mrp":4500,"likes":534,"views":2,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798556963764_1798560848999_0.jpg","./images/prod_1798556963764_1798560848999_1.jpg","./images/prod_1798556963764_1798560848999_2.jpg","./images/prod_1798556963764_1798560848999_3.jpg","./images/prod_1798556963764_1798560848999_4.jpg","./images/prod_1798556963764_1798560848999_5.jpg"]},{"id":1798555083821,"cats":["Crop-Top Lehenga"],"name":"CROP TOP LAVENDER","price":9995,"mrp":15995,"likes":529,"views":3,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798555083821_1798560848999_0.jpg","./images/prod_1798555083821_1798560848999_1.jpg","./images/prod_1798555083821_1798560848999_2.jpg","./images/prod_1798555083821_1798560848999_3.jpg","./images/prod_1798555083821_1798560848999_4.jpg","./images/prod_1798555083821_1798560848999_5.jpg","./images/prod_1798555083821_1798560848999_6.jpg"]},{"id":1798488436420,"cats":["Indo-Western","Peplum"],"name":"SALSHA INDOWESTRN SARARA","price":4100,"mrp":5995,"likes":544,"views":1,"waClicks":1,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488436420_1798560848999_0.jpg","./images/prod_1798488436420_1798560848999_1.jpg","./images/prod_1798488436420_1798560848999_2.jpg"]},{"id":1798488328051,"cats":["Indo-Western","Sharara / Gharara"],"name":"SALSHA,INDOWESTRN SARARA","price":5899,"mrp":7500,"likes":505,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488328051_1798560848999_0.jpg","./images/prod_1798488328051_1798560848999_1.jpg"]},{"id":2,"cats":["Bridal Lehenga"],"name":"ROYAL MAROON BRIDAL LEHENGA","price":6499,"mrp":8999,"likes":618,"views":0,"waClicks":0,"video":"","images":["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Bridal+Lehenga"]},{"id":1,"cats":["Bridal Saree"],"name":"BANARASI SILK BRIDAL SAREE","price":3299,"mrp":4599,"likes":542,"views":0,"waClicks":0,"video":"","images":["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Banarasi+Silk+Bridal+Saree"]}];
+    const DEFAULT_SETTINGS = {"primary":"#c20000","bgColor":"#ffffff","dashHeader":"#007506","dashBg":"#ffffff","font":"Arial, Helvetica, sans-serif","banner":"New Bridal & Festive Collection Available | Order Directly on WhatsApp: 9835851396","customNote":"✨ Welcome to Mam's Ladies Wear — Bridal Lehenga, Party Saree, Sharara & Designer Suits!","mapLink":"https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004","pin":"12345678","logo":""};
     /*__MLW_DATA_END__*/
 
     // Large Storage Engine (IndexedDB — supports hundreds of MB of HD photos, no 5MB limit!)
@@ -2245,6 +2539,9 @@
       if (!settings.mapLink) settings.mapLink = "https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004";
       if (typeof settings.customNote !== "string") settings.customNote = DEFAULT_SETTINGS.customNote;
       if (typeof settings.logo !== "string") settings.logo = "";
+      if (typeof settings.voiceMsg !== "string") settings.voiceMsg = "";
+      if (!Array.isArray(settings.shopPhotos)) settings.shopPhotos = ["", "", ""];
+      while (settings.shopPhotos.length < 3) settings.shopPhotos.push("");
     }
     normalizeAppState();
 
@@ -2310,6 +2607,8 @@
       } else {
         noteBox.style.display = "none";
       }
+      applyVoiceMessageUI();
+      applyShopPhotosUI();
     }
 
     function previewLiveStyle() {
@@ -2359,7 +2658,7 @@
       if (activeCat === "All" && !q) {
         viewBar.innerHTML = `<div class="view-heading">✨ Our Collections</div>`;
         const cardsHtml = categories.map(cat => {
-          const catProds = sortedProducts.filter(p => getProductCats(p).includes(cat));
+          const catProds = sortedProducts.filter(p => getProductCats(p).includes(cat) && (isOwnerLoggedIn || !p.hidden));
           const latestProd = catProds[0];
           const coverImg = (latestProd && latestProd.images && latestProd.images.length)
             ? latestProd.images[0]
@@ -2397,6 +2696,7 @@
       }
 
       const filtered = sortedProducts.filter(p => {
+        if (!isOwnerLoggedIn && p.hidden) return false;
         const pCats = getProductCats(p);
         const matchCat = q ? true : pCats.includes(activeCat);
         const matchQ = !q || p.name.toLowerCase().includes(q) || pCats.some(c => c.toLowerCase().includes(q));
@@ -2414,10 +2714,12 @@
         const imgs = p.images && p.images.length ? p.images : ["https://via.placeholder.com/600x750?text=No+Image"];
         const catLabel = getProductCats(p).join(" • ");
         const isOos = !!p.outOfStock;
+        const isHidden = !!p.hidden;
         return `
-          <div class="product-card">
+          <div class="product-card" style="${isHidden ? 'opacity:0.78; border:1.5px dashed #78909c;' : ''}">
             <div class="img-slider" oncontextmenu="return false;" ontouchstart="cardTouchStart(event)" ontouchend="cardTouchEnd(event, ${p.id})">
               <img src="${imgs[idx % imgs.length]}" alt="${p.name}" draggable="false" oncontextmenu="return false;" onclick="openQuickView(${p.id})" style="${isOos ? 'opacity:0.72;' : ''}" />
+              ${isHidden ? `<div class="hidden-badge-overlay">🙈 HIDDEN</div>` : ""}
               ${isOos ? `<div class="oos-badge-overlay">OUT OF STOCK</div>` : ""}
               ${p.video ? `<a class="video-badge" href="${p.video}" target="_blank">▶ Live Video</a>` : ""}
               <button class="like-badge" onclick="likeProduct(${p.id})">❤️ ${p.likes}</button>
@@ -2447,6 +2749,7 @@
                 <div class="owner-card-actions">
                   <button class="btn-card-stock ${isOos ? 'is-oos' : ''}" onclick="toggleOutOfStock(${p.id})">${isOos ? '✅ In' : '🚫 Out'}</button>
                   <button class="btn-card-copy" onclick="copyProduct(${p.id})">📋 Copy</button>
+                  <button class="btn-card-hide ${isHidden ? 'is-hidden' : ''}" onclick="toggleHideProduct(${p.id})">${isHidden ? '👁️ Show' : '🙈 Hide'}</button>
                   <button class="btn-card-edit" onclick="openEditProduct(${p.id})">✏️ Edit</button>
                   <button class="btn-card-delete" onclick="confirmDeleteProduct(${p.id})">🗑️ Del</button>
                 </div>
@@ -2729,6 +3032,16 @@
       if (getGhConfig().token) syncCatalogToGitHub("Toggle stock status");
     }
 
+    function toggleHideProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      p.hidden = !p.hidden;
+      saveProductsToDB();
+      renderAdminList();
+      renderMainView();
+      if (getGhConfig().token) syncCatalogToGitHub(p.hidden ? "Hide product" : "Show product");
+    }
+
     // Internet-Only Offline Lock Logic
     function checkInternetStatus() {
       const overlay = document.getElementById("offlineLockOverlay");
@@ -2824,6 +3137,8 @@
       if (settings.logo) {
         document.getElementById("dashLogoPreview").src = settings.logo;
       }
+      refreshDashVoicePreview();
+      refreshDashShopPhotosPreview();
       adminManageCat = null;
       renderAdminCategories();
       renderAdminList();
@@ -2954,10 +3269,11 @@
               <span style="overflow:hidden; text-overflow:ellipsis;"><strong>${p.name}</strong> (₹${p.price})<br/><small style="color:#666;">${getProductCats(p).join(", ")}</small></span>
             </div>
             <div style="display:flex; gap:4px; flex-shrink:0;">
-              <button class="btn-card-stock ${p.outOfStock ? 'is-oos' : ''}" style="padding:5px 6px; font-size:11px;" onclick="toggleOutOfStock(${p.id})">${p.outOfStock ? 'In' : 'Out'}</button>
-              <button class="btn-card-copy" style="padding:5px 6px; font-size:11px;" onclick="copyProduct(${p.id})">Copy</button>
-              <button class="btn-card-edit" style="padding:5px 7px; font-size:11px;" onclick="openEditProduct(${p.id})">Edit</button>
-              <button class="btn-del" style="padding:5px 7px; font-size:11px;" onclick="confirmDeleteProduct(${p.id})">Del</button>
+              <button class="btn-card-stock ${p.outOfStock ? 'is-oos' : ''}" style="padding:5px 5px; font-size:11px;" onclick="toggleOutOfStock(${p.id})">${p.outOfStock ? 'In' : 'Out'}</button>
+              <button class="btn-card-copy" style="padding:5px 5px; font-size:11px;" onclick="copyProduct(${p.id})">Copy</button>
+              <button class="btn-card-hide ${p.hidden ? 'is-hidden' : ''}" style="padding:5px 5px; font-size:11px;" onclick="toggleHideProduct(${p.id})">${p.hidden ? 'Show' : 'Hide'}</button>
+              <button class="btn-card-edit" style="padding:5px 6px; font-size:11px;" onclick="openEditProduct(${p.id})">Edit</button>
+              <button class="btn-del" style="padding:5px 6px; font-size:11px;" onclick="confirmDeleteProduct(${p.id})">Del</button>
             </div>
           </div>
         `;
@@ -3265,6 +3581,250 @@
       document.getElementById("confirmPin").value = "";
       alert("Aapka naya 8-Digit Login PIN save ho gaya hai!");
     }
+
+    // ==================== 🎤 VOICE MESSAGE (AUDIO NOTICE) ====================
+    let _voiceMediaRecorder = null;
+    let _voiceChunks = [];
+    let _pendingVoiceData = "";
+
+    function applyVoiceMessageUI() {
+      const btn = document.getElementById("headerVoiceBtn");
+      const audio = document.getElementById("ownerVoiceAudio");
+      if (!btn || !audio) return;
+      if (settings.voiceMsg && settings.voiceMsg.trim() !== "") {
+        btn.classList.add("visible");
+        if (audio.src !== settings.voiceMsg) {
+          audio.src = settings.voiceMsg;
+        }
+      } else {
+        btn.classList.remove("visible");
+        btn.classList.remove("playing");
+        audio.pause();
+        audio.src = "";
+      }
+    }
+
+    function toggleVoiceMessage() {
+      const btn = document.getElementById("headerVoiceBtn");
+      const icon = document.getElementById("headerVoiceIcon");
+      const label = document.getElementById("headerVoiceLabel");
+      const audio = document.getElementById("ownerVoiceAudio");
+      if (!audio || !settings.voiceMsg) return;
+      if (audio.paused) {
+        audio.play().then(() => {
+          btn.classList.add("playing");
+          icon.textContent = "⏸️";
+          label.textContent = "Pause";
+        }).catch(() => {
+          alert("Audio play nahi hua. Dobara tap karein.");
+        });
+      } else {
+        audio.pause();
+        btn.classList.remove("playing");
+        icon.textContent = "🎤";
+        label.textContent = "Sunें";
+      }
+      audio.onended = () => {
+        btn.classList.remove("playing");
+        icon.textContent = "🎤";
+        label.textContent = "Sunें";
+      };
+    }
+
+    function refreshDashVoicePreview() {
+      const prev = document.getElementById("dashVoicePreview");
+      if (!prev) return;
+      const src = _pendingVoiceData || settings.voiceMsg || "";
+      if (src) {
+        prev.src = src;
+        prev.style.display = "block";
+      } else {
+        prev.style.display = "none";
+        prev.src = "";
+      }
+    }
+
+    async function toggleRecordVoice() {
+      const btn = document.getElementById("btnRecordVoice");
+      const st = document.getElementById("voiceRecStatus");
+      if (_voiceMediaRecorder && _voiceMediaRecorder.state === "recording") {
+        _voiceMediaRecorder.stop();
+        btn.textContent = "🎙️ Start Record";
+        btn.style.background = "#e65100";
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("Aapke browser me direct mic recording support nahi hai. Kripya '📁 Upload Audio' button se audio file upload karein.");
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        _voiceChunks = [];
+        _voiceMediaRecorder = new MediaRecorder(stream);
+        _voiceMediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) _voiceChunks.push(e.data); };
+        _voiceMediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(_voiceChunks, { type: "audio/webm" });
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            _pendingVoiceData = ev.target.result;
+            refreshDashVoicePreview();
+            if (st) { st.style.display = "block"; st.textContent = "✅ Recording ready! Ab '💾 Save Voice' dabayein."; }
+          };
+          reader.readAsDataURL(blob);
+        };
+        _voiceMediaRecorder.start();
+        btn.textContent = "⏹️ Stop Record";
+        btn.style.background = "#c62828";
+        if (st) { st.style.display = "block"; st.textContent = "🔴 Recording chal rahi hai... (1 min tak bole kar Stop dabayein)"; }
+        setTimeout(() => {
+          if (_voiceMediaRecorder && _voiceMediaRecorder.state === "recording") _voiceMediaRecorder.stop();
+        }, 60000);
+      } catch (err) {
+        alert("Mic permission nahi mili. Kripya mic allow karein ya 'Upload Audio' use karein.");
+      }
+    }
+
+    function handleVoiceFileUpload(input) {
+      if (!input.files || !input.files.length) return;
+      const file = input.files[0];
+      if (file.size > 3 * 1024 * 1024) {
+        alert("Audio file bahut badi hai! Kripya 3 MB se chhoti audio (lagbhag 1 min) select karein.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        _pendingVoiceData = ev.target.result;
+        refreshDashVoicePreview();
+        const st = document.getElementById("voiceRecStatus");
+        if (st) { st.style.display = "block"; st.textContent = "✅ Audio ready! Ab '💾 Save Voice' dabayein."; }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveVoiceMessage() {
+      if (!_pendingVoiceData) {
+        alert("Pehle naya voice message record karein ya audio file upload karein!");
+        return;
+      }
+      const oldPath = extractGhImagePath(settings.voiceMsg);
+      settings.voiceMsg = _pendingVoiceData;
+      _pendingVoiceData = "";
+      saveSettingsToDB().then(() => {
+        applyVoiceMessageUI();
+        refreshDashVoicePreview();
+        if (getGhConfig().token) {
+          syncCatalogToGitHub("Update Voice Message", true, oldPath ? [oldPath] : []);
+        } else {
+          alert("✅ Voice Message save ho gaya!");
+        }
+      });
+    }
+
+    function deleteVoiceMessage() {
+      if (!settings.voiceMsg && !_pendingVoiceData) return;
+      if (!confirm("Kya aap Voice Message hatana chahte hain?")) return;
+      const oldPath = extractGhImagePath(settings.voiceMsg);
+      settings.voiceMsg = "";
+      _pendingVoiceData = "";
+      const st = document.getElementById("voiceRecStatus");
+      if (st) st.style.display = "none";
+      saveSettingsToDB().then(() => {
+        applyVoiceMessageUI();
+        refreshDashVoicePreview();
+        if (getGhConfig().token) {
+          syncCatalogToGitHub("Delete Voice Message", true, oldPath ? [oldPath] : []);
+        } else {
+          alert("Voice Message hata diya gaya!");
+        }
+      });
+    }
+
+    // ==================== 🏪 3 VERTICAL SHOP PHOTOS ====================
+    function applyShopPhotosUI() {
+      const sec = document.getElementById("shopGallerySection");
+      const grid = document.getElementById("shopGalleryGrid");
+      if (!sec || !grid) return;
+      const arr = Array.isArray(settings.shopPhotos) ? settings.shopPhotos.filter(x => typeof x === "string" && x.trim() !== "") : [];
+      if (!arr.length) {
+        sec.classList.remove("visible");
+        grid.innerHTML = "";
+        return;
+      }
+      sec.classList.add("visible");
+      grid.innerHTML = arr.map(src => `
+        <div class="shop-photo-card" onclick="openShopPhotoModal('${src.replace(/'/g, "\'")}')">
+          <img src="${src}" alt="Mam's Ladies Wear Shop" />
+        </div>
+      `).join("");
+    }
+
+    function openShopPhotoModal(src) {
+      const m = document.getElementById("shopPhotoModal");
+      const im = document.getElementById("shopPhotoModalImg");
+      if (!m || !im) return;
+      im.src = src;
+      m.classList.add("open");
+    }
+
+    function closeShopPhotoModal() {
+      const m = document.getElementById("shopPhotoModal");
+      if (m) m.classList.remove("open");
+    }
+
+    function refreshDashShopPhotosPreview() {
+      const arr = Array.isArray(settings.shopPhotos) ? settings.shopPhotos : ["", "", ""];
+      for (let i = 0; i < 3; i++) {
+        const imgEl = document.getElementById("shopPreview" + i);
+        if (imgEl) {
+          imgEl.src = arr[i] || `https://via.placeholder.com/180x320/f3f4f6/999?text=Photo+${i+1}`;
+        }
+      }
+    }
+
+    function clearShopPhotoSlot(idx) {
+      if (!Array.isArray(settings.shopPhotos)) settings.shopPhotos = ["", "", ""];
+      const oldPath = extractGhImagePath(settings.shopPhotos[idx]);
+      settings.shopPhotos[idx] = "";
+      const inp = document.getElementById("shopPhotoInput" + idx);
+      if (inp) inp.value = "";
+      refreshDashShopPhotosPreview();
+      saveSettingsToDB().then(() => {
+        applyShopPhotosUI();
+        if (getGhConfig().token && oldPath) {
+          syncCatalogToGitHub("Remove shop photo " + (idx + 1), false, [oldPath]);
+        }
+      });
+    }
+
+    async function saveShopPhotos() {
+      if (!Array.isArray(settings.shopPhotos)) settings.shopPhotos = ["", "", ""];
+      const oldPathsToDel = [];
+      let changed = false;
+      for (let i = 0; i < 3; i++) {
+        const inp = document.getElementById("shopPhotoInput" + i);
+        if (inp && inp.files && inp.files.length > 0) {
+          const oldP = extractGhImagePath(settings.shopPhotos[i]);
+          if (oldP) oldPathsToDel.push(oldP);
+          settings.shopPhotos[i] = await compressImage(inp.files[0], 1000, 0.85);
+          inp.value = "";
+          changed = true;
+        }
+      }
+      if (!changed) {
+        alert("Pehle kisi slot me nayi shop photo select karein!");
+        return;
+      }
+      await saveSettingsToDB();
+      applyShopPhotosUI();
+      refreshDashShopPhotosPreview();
+      if (getGhConfig().token) {
+        syncCatalogToGitHub("Update 3 Shop Photos", true, oldPathsToDel);
+      } else {
+        alert("✅ Shop Photos save ho gayi hain!");
+      }
+    }
+    // =========================================================================
 
     // Download ONE single main index.html containing all products, logo, categories, photos & settings
     function downloadLiveHtml() {
@@ -3738,6 +4298,35 @@
           const logoPath = `images/shop_logo_${Date.now()}.${ext}`;
           await ghPutFile(logoPath, settings.logo.split(",")[1], "Update shop logo");
           settings.logo = "./" + logoPath;
+        }
+
+        // 2b. Upload 3 Vertical Shop Photos if base64
+        if (Array.isArray(settings.shopPhotos)) {
+          for (let sp = 0; sp < settings.shopPhotos.length; sp++) {
+            const spSrc = settings.shopPhotos[sp];
+            if (typeof spSrc === "string" && spSrc.startsWith("data:image/")) {
+              const isWebp = spSrc.startsWith("data:image/webp");
+              const ext = isWebp ? "webp" : "jpg";
+              const spPath = `images/shop_photo_${sp}_${Date.now()}.${ext}`;
+              setGhProgress(`⏳ Shop photo ${sp + 1} upload ho rahi hai...`);
+              await ghPutFile(spPath, spSrc.split(",")[1], `Upload shop photo ${sp + 1}`);
+              settings.shopPhotos[sp] = "./" + spPath;
+            }
+          }
+        }
+
+        // 2c. Upload Voice Message audio if base64
+        if (settings.voiceMsg && settings.voiceMsg.startsWith("data:audio/")) {
+          const mime = settings.voiceMsg.split(";")[0].split(":")[1] || "audio/webm";
+          let ext = "webm";
+          if (mime.includes("mp3") || mime.includes("mpeg")) ext = "mp3";
+          else if (mime.includes("mp4") || mime.includes("m4a") || mime.includes("aac")) ext = "m4a";
+          else if (mime.includes("ogg")) ext = "ogg";
+          else if (mime.includes("wav")) ext = "wav";
+          const voicePath = `images/voice_msg_${Date.now()}.${ext}`;
+          setGhProgress("⏳ Voice message GitHub par upload ho raha hai...");
+          await ghPutFile(voicePath, settings.voiceMsg.split(",")[1], "Upload owner voice message");
+          settings.voiceMsg = "./" + voicePath;
         }
 
         // 3. Save updated lightweight paths to local IndexedDB
