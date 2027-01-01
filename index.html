@@ -1799,6 +1799,7 @@
         <button class="qv-arrow prev" id="qvPrevBtn" onclick="qvSlide(-1)" style="display: block;">‹</button>
         <div class="qv-img-stage" id="qvImgStage">
           <img id="qvImg" class="quick-view-img" src="./images/prod_1798566136997_1798566137045_3.webp" alt="" draggable="false" oncontextmenu="return false;" onclick="toggleQvZoom()" style="max-width: 100%; max-height: 100%; transform: none; cursor: zoom-in;">
+          <video id="qvVideo" controls playsinline style="display:none; max-width:100%; max-height:100%; background:#000;"></video>
         </div>
         <div class="oos-badge-overlay" id="qvOosBadge" style="display:none;">OUT OF STOCK</div>
         <button class="qv-arrow next" id="qvNextBtn" onclick="qvSlide(1)" style="display: block;">›</button>
@@ -1953,7 +1954,7 @@
       </div>
       <div class="form-group">
         <label>Add / Replace Photos (Nayi photo select karein)</label>
-        <input type="file" id="editPNewImages" accept="image/*" multiple="">
+        <input type="file" id="editPNewImages" accept="image/*,video/*" multiple="">
       </div>
       <div class="form-group">
         <label>Live Video Link (Optional)</label>
@@ -2092,7 +2093,7 @@
           </div>
           <div class="form-group">
             <label>Upload Photos (Upper, Lower, Dupatta — Multiple allowed)</label>
-            <input type="file" id="pImages" accept="image/*" multiple="">
+            <input type="file" id="pImages" accept="image/*,video/*" multiple="">
           </div>
           <div class="form-group">
             <label>Live Video Link (Optional — YouTube / Instagram Reel)</label>
@@ -2579,6 +2580,21 @@
     let views = parseInt(localStorage.getItem("mlw_views") || "0", 10) + 1;
     localStorage.setItem("mlw_views", views);
 
+    function isVideoSrc(src) {
+      if (typeof src !== "string") return false;
+      const clean = src.split("?")[0].split("#")[0].toLowerCase();
+      return clean.startsWith("data:video/") || clean.endsWith(".mp4") || clean.endsWith(".webm") || clean.endsWith(".mov") || clean.endsWith(".m4v");
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.onerror = () => reject(reader.error || new Error("File read error"));
+        reader.readAsDataURL(file);
+      });
+    }
+
     function getProductCats(p) {
       if (Array.isArray(p.cats) && p.cats.length) return p.cats;
       return p.cat ? [p.cat] : [];
@@ -2746,7 +2762,9 @@
         return `
           <div class="product-card" style="${isHidden ? 'opacity:0.78; border:1.5px dashed #78909c;' : ''}">
             <div class="img-slider" oncontextmenu="return false;" ontouchstart="cardTouchStart(event)" ontouchend="cardTouchEnd(event, ${p.id})">
-              <img src="${imgs[idx % imgs.length]}" alt="${p.name}" draggable="false" oncontextmenu="return false;" onclick="openQuickView(${p.id})" style="${isOos ? 'opacity:0.72;' : ''}" />
+              ${isVideoSrc(imgs[idx % imgs.length])
+                ? `<video src="${imgs[idx % imgs.length]}" controls playsinline preload="metadata" style="width:100%; height:100%; object-fit:contain; background:#000; display:block; ${isOos ? 'opacity:0.72;' : ''}"></video>`
+                : `<img src="${imgs[idx % imgs.length]}" alt="${p.name}" draggable="false" oncontextmenu="return false;" onclick="openQuickView(${p.id})" style="${isOos ? 'opacity:0.72;' : ''}" />`}
               ${isHidden ? `<div class="hidden-badge-overlay">🙈 HIDDEN</div>` : ""}
               ${isOos ? `<div class="oos-badge-overlay">OUT OF STOCK</div>` : ""}
               ${p.video ? `<a class="video-badge" href="${p.video}" target="_blank">▶ Live Video</a>` : ""}
@@ -2819,13 +2837,35 @@
     let qvZoom = 1;
     let qvTouchX = 0;
 
+    function getSmartMaxZoom(imgEl) {
+      if (!imgEl || !imgEl.naturalWidth || !window.innerWidth) return 1.5;
+      // Limit zoom so image never exceeds ~1.1x its native resolution (keeps photo sharp & crisp)
+      const safeRatio = (imgEl.naturalWidth / window.innerWidth) * 1.1;
+      return Math.min(3.0, Math.max(1.0, +safeRatio.toFixed(2)));
+    }
+
     function renderQvImage() {
       const p = products.find(x => x.id === qvProdId);
       if (!p) return;
       const imgs = p.images && p.images.length ? p.images : ["https://via.placeholder.com/600x750?text=No+Image"];
       qvImgIdx = ((qvImgIdx % imgs.length) + imgs.length) % imgs.length;
+      const curSrc = imgs[qvImgIdx];
       const imgEl = document.getElementById("qvImg");
-      imgEl.src = imgs[qvImgIdx];
+      const vidEl = document.getElementById("qvVideo");
+      const zoomBar = document.querySelector(".qv-zoom-bar");
+      if (isVideoSrc(curSrc)) {
+        imgEl.style.display = "none";
+        vidEl.style.display = "block";
+        vidEl.src = curSrc;
+        if (zoomBar) zoomBar.style.display = "none";
+      } else {
+        vidEl.pause();
+        vidEl.style.display = "none";
+        vidEl.src = "";
+        imgEl.style.display = "block";
+        imgEl.src = curSrc;
+        if (zoomBar) zoomBar.style.display = "flex";
+      }
       document.getElementById("qvCounter").textContent = (qvImgIdx + 1) + " / " + imgs.length;
       document.getElementById("qvPrevBtn").style.display = imgs.length > 1 ? "block" : "none";
       document.getElementById("qvNextBtn").style.display = imgs.length > 1 ? "block" : "none";
@@ -2840,7 +2880,9 @@
     function applyQvZoom() {
       const wrap = document.getElementById("qvViewerWrap");
       const imgEl = document.getElementById("qvImg");
-      if (!imgEl || !wrap) return;
+      if (!imgEl || !wrap || imgEl.style.display === "none") return;
+      const maxZ = getSmartMaxZoom(imgEl);
+      if (qvZoom > maxZ) qvZoom = maxZ;
       if (qvZoom <= 1) {
         wrap.classList.remove("is-zoomed");
         imgEl.style.width = "";
@@ -2848,7 +2890,7 @@
         imgEl.style.maxWidth = "100%";
         imgEl.style.maxHeight = "100%";
         imgEl.style.transform = "none";
-        imgEl.style.cursor = "zoom-in";
+        imgEl.style.cursor = maxZ > 1.05 ? "zoom-in" : "default";
       } else {
         wrap.classList.add("is-zoomed");
         imgEl.style.maxWidth = "none";
@@ -2861,7 +2903,10 @@
     }
 
     function changeQvZoom(delta) {
-      qvZoom = Math.min(3.5, Math.max(1, +(qvZoom + delta).toFixed(1)));
+      const imgEl = document.getElementById("qvImg");
+      if (!imgEl || imgEl.style.display === "none") return;
+      const maxZ = getSmartMaxZoom(imgEl);
+      qvZoom = Math.min(maxZ, Math.max(1, +(qvZoom + delta).toFixed(2)));
       applyQvZoom();
     }
 
@@ -2871,7 +2916,11 @@
     }
 
     function toggleQvZoom() {
-      qvZoom = qvZoom > 1 ? 1 : 2;
+      const imgEl = document.getElementById("qvImg");
+      if (!imgEl || imgEl.style.display === "none") return;
+      const maxZ = getSmartMaxZoom(imgEl);
+      if (maxZ <= 1.05) return;
+      qvZoom = qvZoom > 1 ? 1 : Math.min(2, maxZ);
       applyQvZoom();
     }
 
@@ -3398,7 +3447,9 @@
       }
       box.innerHTML = editingImages.map((src, idx) => `
         <div class="edit-photo-item">
-          <img src="${src}" alt="" />
+          ${isVideoSrc(src)
+            ? `<video src="${src}" muted playsinline style="width:100%; height:100%; object-fit:cover; background:#000;"></video><span style="position:absolute; bottom:2px; left:2px; background:rgba(0,0,0,0.7); color:#fff; font-size:9px; padding:1px 4px; border-radius:4px;">▶ VID</span>`
+            : `<img src="${src}" alt="" />`}
           <button type="button" class="edit-photo-del" onclick="removeEditPhoto(${idx})" title="Remove">×</button>
         </div>
       `).join("");
@@ -3464,7 +3515,7 @@
       };
 
       if (newFiles && newFiles.length > 0) {
-        Promise.all(Array.from(newFiles).map(f => compressImage(f, 1200, 0.85))).then(finishSave);
+        Promise.all(Array.from(newFiles).map(f => f.type && f.type.startsWith("video/") ? readFileAsDataUrl(f) : compressImage(f, 1200, 0.85))).then(finishSave);
       } else {
         finishSave([]);
       }
@@ -3572,7 +3623,7 @@
       };
 
       if (files.length > 0) {
-        Promise.all(Array.from(files).map(f => compressImage(f, 1200, 0.85))).then(saveItem);
+        Promise.all(Array.from(files).map(f => f.type && f.type.startsWith("video/") ? readFileAsDataUrl(f) : compressImage(f, 1200, 0.85))).then(saveItem);
       } else {
         saveItem([]);
       }
@@ -4325,13 +4376,20 @@
           if (Array.isArray(p.images)) {
             for (let j = 0; j < p.images.length; j++) {
               const src = p.images[j];
-              if (typeof src === "string" && src.startsWith("data:image/")) {
-                const isWebp = src.startsWith("data:image/webp");
-                const ext = isWebp ? "webp" : "jpg";
+              if (typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("data:video/"))) {
+                const isVid = src.startsWith("data:video/");
+                let ext = "jpg";
+                if (isVid) {
+                  if (src.startsWith("data:video/webm")) ext = "webm";
+                  else if (src.startsWith("data:video/quicktime")) ext = "mov";
+                  else ext = "mp4";
+                } else if (src.startsWith("data:image/webp")) {
+                  ext = "webp";
+                }
                 const pureB64 = src.split(",")[1];
                 const imgPath = `images/prod_${p.id}_${tsBatch}_${j}.${ext}`;
-                setGhProgress(`⏳ Photo upload ho rahi hai (${i + 1}/${products.length})...`);
-                await ghPutFile(imgPath, pureB64, `Upload image for ${p.name}`);
+                setGhProgress(`⏳ ${isVid ? "Video" : "Photo"} upload ho rahi hai (${i + 1}/${products.length})...`);
+                await ghPutFile(imgPath, pureB64, `Upload media for ${p.name}`);
                 p.images[j] = "./" + imgPath;
               }
             }
