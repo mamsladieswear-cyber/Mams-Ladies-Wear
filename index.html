@@ -1625,6 +1625,26 @@
       border-radius: 8px;
       padding: 6px;
     }
+    .like-rule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .like-rule-grid label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 4px;
+    }
+    .like-rule-grid input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 12.5px;
+    }
     .shop-dash-slot img {
       width: 100%;
       aspect-ratio: 9 / 16;
@@ -1670,12 +1690,12 @@
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <div class="voice-wrap" id="headerVoiceWrap">
+        <div class="voice-wrap visible" id="headerVoiceWrap">
           <button class="voice-msg-btn" id="headerVoiceBtn" onclick="toggleVoiceMessage()" title="Owner Voice Message">
             <span id="headerVoiceAction">▶ Play</span>
             <span id="headerVoiceLabel">Voice</span>
           </button>
-          <div class="voice-sub-note" id="headerVoiceNote" style="display:none;"></div>
+          <div class="voice-sub-note" id="headerVoiceNote" style="display: block;">Least Offers</div>
         </div>
         <button class="cart-btn" onclick="openCart()">
           🛒 CART <span class="cart-badge" id="cartCount">0</span>
@@ -1711,19 +1731,27 @@
   <main id="mainContent"></main>
 
   <!-- 🏪 3 Vertical Shop Photos Gallery -->
-  <section class="shop-gallery-section" id="shopGallerySection">
+  <section class="shop-gallery-section visible" id="shopGallerySection">
     <div class="shop-gallery-title">🏪 Our Shop — Mam's Ladies Wear, Patna</div>
-    <div class="shop-gallery-grid" id="shopGalleryGrid"></div>
+    <div class="shop-gallery-grid" id="shopGalleryGrid">
+        <div class="shop-photo-card" onclick="openShopPhotoModal('./images/shop_photo_0_1798744726303.webp')">
+          <img src="./images/shop_photo_0_1798744726303.webp" alt="Mam's Ladies Wear Shop">
+        </div>
+      
+        <div class="shop-photo-card" onclick="openShopPhotoModal('./images/shop_photo_1_1798827095124.webp')">
+          <img src="./images/shop_photo_1_1798827095124.webp" alt="Mam's Ladies Wear Shop">
+        </div>
+      </div>
   </section>
 
   <!-- Full-Screen Shop Photo Viewer -->
   <div class="shop-photo-overlay" id="shopPhotoModal" onclick="closeShopPhotoModal()">
     <button class="shop-photo-overlay-close" onclick="closeShopPhotoModal()">✕</button>
-    <img id="shopPhotoModalImg" src="" alt="Mam's Ladies Wear Shop" onclick="event.stopPropagation()" />
+    <img id="shopPhotoModalImg" src="" alt="Mam's Ladies Wear Shop" onclick="event.stopPropagation()">
   </div>
 
   <!-- Hidden Audio Player for Voice Message -->
-  <audio id="ownerVoiceAudio" preload="none"></audio>
+  <audio id="ownerVoiceAudio" preload="none" src="./images/voice_msg_1798900104208.webm"></audio>
 
   <footer>
     <div class="footer-brand"><span class="mams-script mams-footer-word">Mam's</span><span>LADIES WEAR</span></div>
@@ -1792,30 +1820,30 @@
   <div class="modal-overlay" id="quickViewModal">
     <div class="modal-box qv-fullscreen-box">
       <div class="qv-fs-top">
-        <h3 id="qvTitle">DRAPE SARAG SAREE</h3>
+        <h3 id="qvTitle">ROYAL MAROON BRIDAL LEHENGA</h3>
         <button class="close-btn" style="background:rgba(255,255,255,0.22); color:#fff;" onclick="closeModal('quickViewModal')">✕</button>
       </div>
       <div class="qv-viewer-wrap" id="qvViewerWrap" oncontextmenu="return false;">
         <button class="qv-arrow prev" id="qvPrevBtn" onclick="qvSlide(-1)" style="display: block;">‹</button>
         <div class="qv-img-stage" id="qvImgStage">
-          <img id="qvImg" class="quick-view-img" src="./images/prod_1798566136997_1798566137045_3.webp" alt="" draggable="false" oncontextmenu="return false;" onclick="toggleQvZoom()" style="max-width: 100%; max-height: 100%; transform: none; cursor: zoom-in;">
-          <video id="qvVideo" controls playsinline style="display:none; max-width:100%; max-height:100%; background:#000;"></video>
+          <img id="qvImg" class="quick-view-img" src="./images/prod_2_1798914991998_2.webp" alt="" draggable="false" oncontextmenu="return false;" onclick="toggleQvZoom()" style="max-width: 100%; max-height: 100%; transform: none; cursor: zoom-in; display: block;">
+          <video id="qvVideo" controls="" playsinline="" style="display:none; max-width:100%; max-height:100%; background:#000;" src=""></video>
         </div>
         <div class="oos-badge-overlay" id="qvOosBadge" style="display:none;">OUT OF STOCK</div>
         <button class="qv-arrow next" id="qvNextBtn" onclick="qvSlide(1)" style="display: block;">›</button>
-        <div class="qv-counter" id="qvCounter">4 / 4</div>
+        <div class="qv-counter" id="qvCounter">3 / 3</div>
       </div>
       <div class="qv-fs-bottom">
-        <div class="qv-zoom-bar" style="margin-bottom:8px;">
+        <div class="qv-zoom-bar" style="margin-bottom: 8px; display: flex;">
           <button class="qv-zoom-btn" onclick="changeQvZoom(0.5)">🔍 Zoom +</button>
           <button class="qv-zoom-btn" onclick="changeQvZoom(-0.5)">🔍 Zoom -</button>
           <button class="qv-zoom-btn" onclick="resetQvZoom()">↺ Reset</button>
         </div>
         <div id="qvPrice" style="font-size: 16px; font-weight: 800; margin-bottom: 8px; text-align: center; color: rgb(255, 255, 255); display: block;">
           <div class="qv-price-row">
-            <span class="price-mrp-label">MRP</span><span class="price-mrp">₹4,899</span>
-            <span class="price-now">₹3,899</span>
-            <span class="price-off-badge">20% OFF!</span>
+            <span class="price-mrp-label">MRP</span><span class="price-mrp">₹20,199</span>
+            <span class="price-now">₹18,099</span>
+            <span class="price-off-badge">10% OFF!</span>
           </div>
         </div>
         <div id="qvOosBar" class="oos-status-bar" style="display:none; margin-bottom:4px;">🚫 OUT OF STOCK</div>
@@ -1854,7 +1882,7 @@
         <h3>✏️ Edit Product</h3>
         <button class="close-btn" style="background:#f0f0f0; color:#222;" onclick="closeModal('editProductModal')">✕</button>
       </div>
-      <input type="hidden" id="editProdId" value="1798725265675">
+      <input type="hidden" id="editProdId" value="1798915273797">
       <div class="form-group">
         <label>Product Name</label>
         <input type="text" id="editPName" placeholder="Product Name">
@@ -1863,7 +1891,7 @@
         <label>Categories (Tick ☑️ karein)</label>
         <div class="cat-checkbox-grid" id="editPCatCheckboxes">
         <label class="cat-check-item">
-          <input type="checkbox" name="editProdCatCheck" value="Bridal Lehenga">
+          <input type="checkbox" name="editProdCatCheck" value="Bridal Lehenga" checked="">
           <span>Bridal Lehenga</span>
         </label>
       
@@ -1883,7 +1911,7 @@
         </label>
       
         <label class="cat-check-item">
-          <input type="checkbox" name="editProdCatCheck" value="Indo-Western" checked="">
+          <input type="checkbox" name="editProdCatCheck" value="Indo-Western">
           <span>Indo-Western</span>
         </label>
       
@@ -1918,7 +1946,7 @@
         </label>
       
         <label class="cat-check-item">
-          <input type="checkbox" name="editProdCatCheck" value="Sarara" checked="">
+          <input type="checkbox" name="editProdCatCheck" value="Sarara">
           <span>Sarara</span>
         </label>
       
@@ -2023,7 +2051,7 @@
           </div>
           <input type="file" id="voiceFileInput" accept="audio/*" style="display:none;" onchange="handleVoiceFileUpload(this)">
           <div id="voiceRecStatus" style="font-size:11.5px; color:#e65100; font-weight:700; margin-bottom:6px; display:none;"></div>
-          <audio id="dashVoicePreview" controls style="width:100%; margin-bottom:8px; display:none;"></audio>
+          <audio id="dashVoicePreview" controls="" style="width: 100%; margin-bottom: 8px; display: block;" src="./images/voice_msg_1798900104208.webm"></audio>
           <div class="form-group" style="margin-bottom:8px;">
             <label>Voice Button ke neeche chhota note (Optional — bahar dikhega)</label>
             <input type="text" id="voiceSubNoteInput" maxlength="28" placeholder="e.g. Eid Offer / New Stock">
@@ -2042,12 +2070,12 @@
           </p>
           <div class="shop-dash-grid">
             <div class="shop-dash-slot">
-              <img id="shopPreview0" src="https://via.placeholder.com/180x320/f3f4f6/999?text=Photo+1" alt="Shop 1">
+              <img id="shopPreview0" src="./images/shop_photo_0_1798744726303.webp" alt="Shop 1">
               <input type="file" id="shopPhotoInput0" accept="image/*" style="width:100%; font-size:10px;">
               <button type="button" class="btn-del" style="padding:3px 7px; font-size:10px; width:100%;" onclick="clearShopPhotoSlot(0)">Hataayein</button>
             </div>
             <div class="shop-dash-slot">
-              <img id="shopPreview1" src="https://via.placeholder.com/180x320/f3f4f6/999?text=Photo+2" alt="Shop 2">
+              <img id="shopPreview1" src="./images/shop_photo_1_1798827095124.webp" alt="Shop 2">
               <input type="file" id="shopPhotoInput1" accept="image/*" style="width:100%; font-size:10px;">
               <button type="button" class="btn-del" style="padding:3px 7px; font-size:10px; width:100%;" onclick="clearShopPhotoSlot(1)">Hataayein</button>
             </div>
@@ -2058,6 +2086,32 @@
             </div>
           </div>
           <button type="button" class="btn-primary" onclick="saveShopPhotos()">💾 Save Shop Photos</button>
+        </div>
+
+        <!-- 📈 30-Day Auto Like Growth Rule (Cap + Start Date) -->
+        <div class="section-card" id="likeGrowthCard">
+          <h4>📈 30-Day Auto Like Growth Rule</h4>
+          <p style="font-size:12px; color:#555; margin-bottom:8px; line-height:1.4;">
+            Har product ke baseline (false) likes ke upar <b>Day 1: +5, Day 2: +8, Day 3: +12, Day 4: +17, Day 5: +21</b> se 30-day rule ke hisaab se daily likes auto-add honge, aur <b>Max Cap (default 1000)</b> par ruk jayenge. Customer ka real like bhi saath count hoga.
+          </p>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <input type="checkbox" id="likeGrowthEnabledInput" style="width:auto;" />
+            <label for="likeGrowthEnabledInput" style="font-size:12.5px; font-weight:700; color:#222; cursor:pointer;">Enable 30-Day Auto Like Growth</label>
+          </div>
+          <div class="like-rule-grid">
+            <div>
+              <label>Start Date (Day 1)</label>
+              <input type="date" id="likeGrowthStartInput" />
+            </div>
+            <div>
+              <label>Max Like Cap (Default 1000)</label>
+              <input type="number" id="likeGrowthCapInput" min="0" step="1" placeholder="1000" />
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="btn-primary" style="background:#1565c0;" onclick="saveLikeGrowthSettings()">💾 Save Like Rule</button>
+            <button type="button" class="btn-card-copy" style="padding:10px;" onclick="resetLikeGrowthStartToday()">↺ Start Today</button>
+          </div>
         </div>
 
         <!-- Add / Manage Categories (Fixed Full-Width Button) -->
@@ -2263,7 +2317,7 @@
           <h4>📊 Views &amp; Dress Report (This Device)</h4>
           <div class="analytics-box">
             <span>👁️ Total Page Views:</span>
-            <strong id="viewCountDisplay">191</strong>
+            <strong id="viewCountDisplay">216</strong>
           </div>
           <div id="dressStatsList" style="font-size:12.5px; color:#444;"></div>
         </div>
@@ -2453,10 +2507,10 @@
     }
 
     /*__MLW_DATA_START__*/
-    const DATA_VERSION = 1798727101057;
-    const DEFAULT_CATEGORIES = ["Bridal Lehenga","Bridal Saree","Salwar Suit","Cotton Suit","Indo-Western","Gown","Peplum","Crop-Top Lehenga","Ready-to-Wear Saree","Kurti-Pant Set","Unstitched Suit","Sarara","Party Wear Kurti Pant"];
-    const DEFAULT_PRODUCTS = [{"id":1798725265675,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5299,"mrp":7599,"likes":573,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798725265675_1798725285114_0.webp","./images/prod_1798725265675_1798725285114_1.webp","./images/prod_1798725265675_1798725285114_2.webp"]},{"id":1798705616237,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":5299,"mrp":6599,"likes":555,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","outOfStock":false,"images":["./images/prod_1798705505513_1798705572995_0.webp","./images/prod_1798705505513_1798705572995_1.webp","./images/prod_1798705505513_1798705572995_2.webp","./images/prod_1798705616237_1798705628923_3.webp","./images/prod_1798705616237_1798705628923_4.webp","./images/prod_1798705616237_1798705628923_5.webp"]},{"id":1798705505513,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":4299,"mrp":6599,"likes":546,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","outOfStock":false,"images":["./images/prod_1798705505513_1798705572995_0.webp","./images/prod_1798705505513_1798705572995_1.webp","./images/prod_1798705505513_1798705572995_2.webp"]},{"id":1798703361827,"cats":["Indo-Western"],"name":"BLOUSE SARARA INDOWESTRN","price":3599,"mrp":4599,"likes":504,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798703361827_1798703533926_0.webp","./images/prod_1798703361827_1798703533926_1.webp","./images/prod_1798703361827_1798703533926_2.webp"]},{"id":1798703248806,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5899,"mrp":7599,"likes":519,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798703248806_1798703278388_0.webp","./images/prod_1798703248806_1798703278388_1.webp","./images/prod_1798703248806_1798703278388_2.webp"]},{"id":1798657346368,"cats":["Gown","Peplum"],"name":"PAKISTANI GOWN LAHENGA","price":8599,"mrp":12599,"likes":518,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798657346368_1798657346400_0.webp"]},{"id":1798656813740,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KIRTI SET","price":1395,"mrp":2399,"likes":503,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798656813740_1798656832990_0.webp","./images/prod_1798656813740_1798656832990_1.webp","./images/prod_1798656813740_1798656832990_2.webp","./images/prod_1798656813740_1798656832990_3.webp","./images/prod_1798656813740_1798656832990_4.webp"]},{"id":1798654543713,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KIRTI SET","price":1395,"mrp":2399,"likes":554,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654543713_1798654543762_0.webp","./images/prod_1798654543713_1798654543762_1.webp","./images/prod_1798654543713_1798654543762_2.webp","./images/prod_1798654543713_1798654543762_3.webp","./images/prod_1798654543713_1798654543762_4.webp"]},{"id":1798654423898,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"COTTON KURTA SET","price":1799,"mrp":2599,"likes":513,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654423898_1798654423928_0.webp","./images/prod_1798654423898_1798654423928_1.webp","./images/prod_1798654423898_1798654423928_2.webp","./images/prod_1798654423898_1798654423928_3.webp"]},{"id":1798654353538,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5299,"mrp":6599,"likes":500,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654353538_1798654353602_0.webp","./images/prod_1798654353538_1798654353602_1.webp","./images/prod_1798654353538_1798654353602_2.webp","./images/prod_1798654353538_1798654353602_3.webp","./images/prod_1798654353538_1798654353602_4.webp","./images/prod_1798654353538_1798654353602_5.webp"]},{"id":1798642106643,"cats":["Kurti-Pant Set","Party Wear Kurti Pant"],"name":"PARTY WEAR KURTI PANT","price":3050,"mrp":4099,"likes":518,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798642106643_1798642106733_0.webp","./images/prod_1798642106643_1798642106733_1.webp","./images/prod_1798642106643_1798642106733_2.webp","./images/prod_1798642106643_1798642106733_3.webp","./images/prod_1798642106643_1798642106733_4.webp","./images/prod_1798642106643_1798642123459_5.webp"]},{"id":1798641820976,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KURTI SET","price":1350,"mrp":2350,"likes":577,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798641820976_1798642123459_0.webp","./images/prod_1798641820976_1798642123459_1.webp","./images/prod_1798641820976_1798642123459_2.webp","./images/prod_1798641820976_1798642123459_3.webp","./images/prod_1798641820976_1798642123459_4.webp"]},{"id":1798639005289,"cats":["Kurti-Pant Set"],"name":"KURTI SET","price":1300,"mrp":2350,"likes":536,"views":1,"waClicks":0,"video":"","images":["./images/prod_1798639005289_1798639005330_0.webp","./images/prod_1798639005289_1798639005330_1.webp","./images/prod_1798639005289_1798639005330_2.webp","./images/prod_1798639005289_1798639005330_3.webp","./images/prod_1798639005289_1798639005330_4.webp"]},{"id":1798566136997,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"DRAPE SARAG SAREE","price":3899,"mrp":4899,"likes":560,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798566136997_1798566137045_0.webp","./images/prod_1798566136997_1798566137045_1.webp","./images/prod_1798566136997_1798566137045_2.webp","./images/prod_1798566136997_1798566137045_3.webp"]},{"id":1798557440077,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"INDOWESTRN SARARA","price":5599,"mrp":6599,"likes":588,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798557440077_1798560850619_0.jpg","./images/prod_1798557440077_1798560850619_1.jpg","./images/prod_1798557440077_1798560848999_2.jpg","./images/prod_1798557440077_1798560848999_3.jpg"]},{"id":1798557215574,"cats":["Indo-Western"],"name":"INDOWESTRN SARARA","price":3699,"mrp":4699,"likes":533,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798557215574_1798560848999_0.jpg","./images/prod_1798557215574_1798560848999_1.jpg","./images/prod_1798557215574_1798560848999_2.jpg"]},{"id":1798556963764,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":3199,"mrp":4500,"likes":534,"views":2,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798556963764_1798560848999_0.jpg","./images/prod_1798556963764_1798560848999_1.jpg","./images/prod_1798556963764_1798560848999_2.jpg","./images/prod_1798556963764_1798560848999_3.jpg","./images/prod_1798556963764_1798560848999_4.jpg","./images/prod_1798556963764_1798560848999_5.jpg"]},{"id":1798555083821,"cats":["Crop-Top Lehenga"],"name":"CROP TOP LAVENDER","price":9995,"mrp":15995,"likes":529,"views":3,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798555083821_1798560848999_0.jpg","./images/prod_1798555083821_1798560848999_1.jpg","./images/prod_1798555083821_1798560848999_2.jpg","./images/prod_1798555083821_1798560848999_3.jpg","./images/prod_1798555083821_1798560848999_4.jpg","./images/prod_1798555083821_1798560848999_5.jpg","./images/prod_1798555083821_1798560848999_6.jpg"]},{"id":1798488436420,"cats":["Indo-Western","Peplum"],"name":"SALSHA INDOWESTRN SARARA","price":4100,"mrp":5995,"likes":544,"views":1,"waClicks":1,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488436420_1798560848999_0.jpg","./images/prod_1798488436420_1798560848999_1.jpg","./images/prod_1798488436420_1798560848999_2.jpg"]},{"id":1798488328051,"cats":["Indo-Western","Sharara / Gharara"],"name":"SALSHA,INDOWESTRN SARARA","price":5899,"mrp":7500,"likes":505,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488328051_1798560848999_0.jpg","./images/prod_1798488328051_1798560848999_1.jpg"]},{"id":2,"cats":["Bridal Lehenga"],"name":"ROYAL MAROON BRIDAL LEHENGA","price":6499,"mrp":8999,"likes":618,"views":0,"waClicks":0,"video":"","images":["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Bridal+Lehenga"]},{"id":1,"cats":["Bridal Saree"],"name":"BANARASI SILK BRIDAL SAREE","price":3299,"mrp":4599,"likes":542,"views":0,"waClicks":0,"video":"","images":["https://via.placeholder.com/600x750/fce4f4/d81b9c?text=Banarasi+Silk+Bridal+Saree"]}];
-    const DEFAULT_SETTINGS = {"primary":"#c20000","bgColor":"#ffffff","dashHeader":"#007506","dashBg":"#ffffff","font":"Arial, Helvetica, sans-serif","banner":"New Bridal & Festive Collection Available | Order Directly on WhatsApp: 9835851396","customNote":"✨ Welcome to Mam's Ladies Wear — Bridal Lehenga, Party Saree, Sharara & Designer Suits!","mapLink":"https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004","pin":"12345678","logo":""};
+    const DATA_VERSION = 1798915344006;
+    const DEFAULT_CATEGORIES = ["Bridal Lehenga","Bridal Saree","Salwar Suit","Cotton Suit","Indo-Western","Gown","Peplum","Crop-Top Lehenga","Ready-to-Wear Saree","Kurti-Pant Set","Unstitched Suit","Sarara","Gharara","Kurti Set","Party Wear Kurti Pant"];
+    const DEFAULT_PRODUCTS = [{"id":1798915273797,"cats":["Bridal Lehenga"],"name":"ROYAL MAROON BRIDAL LEHENGA","price":20099,"mrp":29199,"likes":544,"views":0,"waClicks":0,"video":"","outOfStock":false,"images":["./images/prod_1798915273797_1798915301346_0.webp","./images/prod_1798915273797_1798915301346_1.webp","./images/prod_1798915273797_1798915301346_2.webp","./images/prod_1798915273797_1798915301346_3.webp"]},{"id":1798914597097,"cats":["Indo-Western"],"name":"BLOUSE SARARA INDOWESTRN","price":4299,"mrp":6599,"likes":568,"views":1,"waClicks":1,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798914597097_1798914631730_0.webp","./images/prod_1798914597097_1798914631730_1.webp","./images/prod_1798914597097_1798914631730_2.webp","./images/prod_1798914597097_1798914631730_3.webp"]},{"id":1798900041720,"cats":["Bridal Saree"],"name":"BANARASI READY BLOUSE SAREE","price":2400,"mrp":4599,"likes":579,"views":0,"waClicks":0,"video":"","outOfStock":false,"images":["./images/prod_1798900041720_1798900048382_1.webp"]},{"id":1798806759787,"cats":["Bridal Saree"],"name":"BANARASI READY BLOUSE SAREE","price":2400,"mrp":4599,"likes":589,"views":0,"waClicks":0,"video":"","outOfStock":false,"images":["./images/prod_1798806759787_1798806781574_0.webp"]},{"id":1798806281843,"cats":["Bridal Saree"],"name":"BANARASI READY BLOUSE SAREE","price":3100,"mrp":4599,"likes":522,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798806281843_1798806281876_0.webp"]},{"id":1798725265675,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5299,"mrp":7599,"likes":573,"views":1,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798725265675_1798725285114_0.webp","./images/prod_1798725265675_1798725285114_1.webp","./images/prod_1798725265675_1798725285114_2.webp"]},{"id":1798705616237,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":5299,"mrp":6599,"likes":555,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","outOfStock":false,"images":["./images/prod_1798705505513_1798705572995_0.webp","./images/prod_1798705505513_1798705572995_1.webp","./images/prod_1798705505513_1798705572995_2.webp","./images/prod_1798705616237_1798705628923_3.webp","./images/prod_1798705616237_1798705628923_4.webp","./images/prod_1798705616237_1798705628923_5.webp"]},{"id":1798705505513,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":4299,"mrp":6599,"likes":546,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","outOfStock":false,"images":["./images/prod_1798705505513_1798705572995_0.webp","./images/prod_1798705505513_1798705572995_1.webp","./images/prod_1798705505513_1798705572995_2.webp"]},{"id":1798703361827,"cats":["Indo-Western"],"name":"BLOUSE SARARA INDOWESTRN","price":3599,"mrp":4599,"likes":504,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798703361827_1798703533926_0.webp","./images/prod_1798703361827_1798703533926_1.webp","./images/prod_1798703361827_1798703533926_2.webp"]},{"id":1798703248806,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5899,"mrp":7599,"likes":519,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798703248806_1798703278388_0.webp","./images/prod_1798703248806_1798703278388_1.webp","./images/prod_1798703248806_1798703278388_2.webp"]},{"id":1798657346368,"cats":["Gown","Peplum"],"name":"PAKISTANI GOWN LAHENGA","price":8599,"mrp":12599,"likes":518,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798657346368_1798657346400_0.webp"]},{"id":1798656813740,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KIRTI SET","price":1395,"mrp":2399,"likes":503,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","outOfStock":false,"images":["./images/prod_1798656813740_1798656832990_0.webp","./images/prod_1798656813740_1798656832990_1.webp","./images/prod_1798656813740_1798656832990_2.webp","./images/prod_1798656813740_1798656832990_3.webp","./images/prod_1798656813740_1798656832990_4.webp"]},{"id":1798654543713,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KIRTI SET","price":1395,"mrp":2399,"likes":554,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654543713_1798654543762_0.webp","./images/prod_1798654543713_1798654543762_1.webp","./images/prod_1798654543713_1798654543762_2.webp","./images/prod_1798654543713_1798654543762_3.webp","./images/prod_1798654543713_1798654543762_4.webp"]},{"id":1798654423898,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"COTTON KURTA SET","price":1799,"mrp":2599,"likes":513,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654423898_1798654423928_0.webp","./images/prod_1798654423898_1798654423928_1.webp","./images/prod_1798654423898_1798654423928_2.webp","./images/prod_1798654423898_1798654423928_3.webp"]},{"id":1798654353538,"cats":["Indo-Western","Sarara"],"name":"SARARA INDOWESTRN","price":5299,"mrp":6599,"likes":500,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhKnG6CzP94/?jplx=Mjl2OGppNzhybmNn","images":["./images/prod_1798654353538_1798654353602_0.webp","./images/prod_1798654353538_1798654353602_1.webp","./images/prod_1798654353538_1798654353602_2.webp","./images/prod_1798654353538_1798654353602_3.webp","./images/prod_1798654353538_1798654353602_4.webp","./images/prod_1798654353538_1798654353602_5.webp"]},{"id":1798642106643,"cats":["Kurti-Pant Set","Party Wear Kurti Pant"],"name":"PARTY WEAR KURTI PANT","price":3050,"mrp":4099,"likes":518,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798642106643_1798642106733_0.webp","./images/prod_1798642106643_1798642106733_1.webp","./images/prod_1798642106643_1798642106733_2.webp","./images/prod_1798642106643_1798642106733_3.webp","./images/prod_1798642106643_1798642106733_4.webp","./images/prod_1798642106643_1798642123459_5.webp"]},{"id":1798641820976,"cats":["Cotton Suit","Kurti-Pant Set"],"name":"KURTI SET","price":1350,"mrp":2350,"likes":577,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798641820976_1798642123459_0.webp","./images/prod_1798641820976_1798642123459_1.webp","./images/prod_1798641820976_1798642123459_2.webp","./images/prod_1798641820976_1798642123459_3.webp","./images/prod_1798641820976_1798642123459_4.webp"]},{"id":1798639005289,"cats":["Kurti-Pant Set"],"name":"KURTI SET","price":1300,"mrp":2350,"likes":536,"views":1,"waClicks":0,"video":"","images":["./images/prod_1798639005289_1798639005330_0.webp","./images/prod_1798639005289_1798639005330_1.webp","./images/prod_1798639005289_1798639005330_2.webp","./images/prod_1798639005289_1798639005330_3.webp","./images/prod_1798639005289_1798639005330_4.webp"]},{"id":1798566136997,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"DRAPE SARAG SAREE","price":3899,"mrp":4899,"likes":560,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798566136997_1798566137045_0.webp","./images/prod_1798566136997_1798566137045_1.webp","./images/prod_1798566136997_1798566137045_2.webp","./images/prod_1798566136997_1798566137045_3.webp"]},{"id":1798557440077,"cats":["Indo-Western","Ready-to-Wear Saree"],"name":"INDOWESTRN SARARA","price":5599,"mrp":6599,"likes":588,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798557440077_1798560850619_0.jpg","./images/prod_1798557440077_1798560850619_1.jpg","./images/prod_1798557440077_1798560848999_2.jpg","./images/prod_1798557440077_1798560848999_3.jpg"]},{"id":1798557215574,"cats":["Indo-Western"],"name":"INDOWESTRN SARARA","price":3699,"mrp":4699,"likes":533,"views":0,"waClicks":0,"video":"","images":["./images/prod_1798557215574_1798560848999_0.jpg","./images/prod_1798557215574_1798560848999_1.jpg","./images/prod_1798557215574_1798560848999_2.jpg"]},{"id":1798556963764,"cats":["Ready-to-Wear Saree"],"name":"READY TO WEAR","price":3199,"mrp":4500,"likes":534,"views":2,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798556963764_1798560848999_0.jpg","./images/prod_1798556963764_1798560848999_1.jpg","./images/prod_1798556963764_1798560848999_2.jpg","./images/prod_1798556963764_1798560848999_3.jpg","./images/prod_1798556963764_1798560848999_4.jpg","./images/prod_1798556963764_1798560848999_5.jpg"]},{"id":1798555083821,"cats":["Crop-Top Lehenga"],"name":"CROP TOP LAVENDER","price":9995,"mrp":15995,"likes":529,"views":3,"waClicks":0,"video":"https://www.instagram.com/reel/Dg299ItTRmu/?fqnt=MWRqY29vcXZuOTM1Mw==","images":["./images/prod_1798555083821_1798560848999_0.jpg","./images/prod_1798555083821_1798560848999_1.jpg","./images/prod_1798555083821_1798560848999_2.jpg","./images/prod_1798555083821_1798560848999_3.jpg","./images/prod_1798555083821_1798560848999_4.jpg","./images/prod_1798555083821_1798560848999_5.jpg","./images/prod_1798555083821_1798560848999_6.jpg"]},{"id":1798488436420,"cats":["Peplum"],"name":"SALSHA INDOWESTRN SARARA","price":5300,"mrp":6995,"likes":544,"views":1,"waClicks":1,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488436420_1798827609254_0.webp","./images/prod_1798488436420_1798827609254_1.webp"]},{"id":1798488328051,"cats":["Indo-Western","Sharara / Gharara"],"name":"SALSHA,INDOWESTRN SARARA","price":5899,"mrp":7500,"likes":505,"views":0,"waClicks":0,"video":"https://www.instagram.com/reel/DhAaqG-TBS2/?jplx=eWhwb3Zoa2g0cDF6","images":["./images/prod_1798488328051_1798560848999_0.jpg","./images/prod_1798488328051_1798560848999_1.jpg"]},{"id":2,"cats":["Bridal Lehenga"],"name":"ROYAL MAROON BRIDAL LEHENGA","price":18099,"mrp":20199,"likes":618,"views":2,"waClicks":0,"video":"","images":["./images/prod_2_1798914991998_0.webp","./images/prod_2_1798914991998_1.webp","./images/prod_2_1798914991998_2.webp"]},{"id":1,"cats":["Bridal Saree"],"name":"BANARASI SILK BRIDAL SAREE","price":11010,"mrp":14599,"likes":542,"views":0,"waClicks":0,"video":"","images":["./images/prod_1_1798899713700_1.webp","./images/prod_1_1798899713700_2.webp","./images/prod_1_1798899713700_3.webp"]}];
+    const DEFAULT_SETTINGS = {"primary":"#c20000","bgColor":"#ffffff","dashHeader":"#007506","dashBg":"#ffffff","font":"Arial, Helvetica, sans-serif","banner":"New Bridal & Festive Collection Available | Order Directly on WhatsApp: 9835851396","customNote":"✨ Welcome to Mam's Ladies Wear — Bridal Lehenga, Party Saree, Sharara & Designer Suits!","mapLink":"https://maps.google.com/?q=Hathwa+Market+Baripath+Road+Patna+800004","pin":"12345678","logo":"","voiceMsg":"./images/voice_msg_1798900104208.webm","shopPhotos":["./images/shop_photo_0_1798744726303.webp","./images/shop_photo_1_1798827095124.webp",""],"voiceSubNote":"Least Offers"};
     /*__MLW_DATA_END__*/
 
     // Large Storage Engine (IndexedDB — supports hundreds of MB of HD photos, no 5MB limit!)
@@ -2592,6 +2646,107 @@
         reader.onload = (e) => resolve(e.target.result);
         reader.onerror = () => reject(reader.error || new Error("File read error"));
         reader.readAsDataURL(file);
+      });
+    }
+
+    const LIKE_30DAY_SCHEDULE = [
+      5, 8, 12, 17, 21, 25, 20, 24, 29, 24,
+      30, 26, 22, 27, 31, 25, 21, 28, 33, 26,
+      24, 28, 32, 26, 23, 29, 34, 27, 22, 28
+    ];
+
+    function getLikeGrowthConfig() {
+      const cfg = (settings && settings.likeGrowth && typeof settings.likeGrowth === "object")
+        ? settings.likeGrowth
+        : {};
+      const capNum = Number(cfg.maxCap);
+      return {
+        enabled: cfg.enabled !== false,
+        startDate: typeof cfg.startDate === "string" && cfg.startDate ? cfg.startDate : "2027-01-03",
+        maxCap: Number.isFinite(capNum) && capNum >= 0 ? Math.floor(capNum) : 1000
+      };
+    }
+
+    function getProductPhotoMultiplier(productId, photoIdx = 0) {
+      const mults = [1.0, 0.7, 1.3, 0.85, 1.15];
+      const seed = Math.abs(Number(productId) || 1);
+      const baseMult = mults[seed % mults.length];
+      const idx = Math.max(0, Number(photoIdx) || 0);
+      if (idx === 0) return baseMult;
+      const slotFactor = [1.0, 0.7, 1.3][idx % 3];
+      return +(baseMult * slotFactor).toFixed(2);
+    }
+
+    function computeAutoLikesForProduct(p, photoIdx = 0) {
+      const baseLikes = Math.max(0, Number(p && p.likes) || 0);
+      const userLikes = Math.max(0, Number(p && p.userLikes) || 0);
+      const cfg = getLikeGrowthConfig();
+      if (!cfg.enabled) {
+        return baseLikes + userLikes;
+      }
+
+      const startMs = Date.parse(cfg.startDate + "T00:00:00");
+      const now = new Date();
+      const todayMs = Date.parse(
+        now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+        String(now.getDate()).padStart(2, "0") + "T00:00:00"
+      );
+
+      let growth = 0;
+      if (!Number.isNaN(startMs) && todayMs >= startMs) {
+        const elapsedDays = Math.floor((todayMs - startMs) / 86400000) + 1;
+        const fullCycles = Math.floor((elapsedDays - 1) / 30);
+        const remDays = ((elapsedDays - 1) % 30) + 1;
+        const cycleSum = LIKE_30DAY_SCHEDULE.reduce((a, b) => a + b, 0);
+        let remSum = 0;
+        for (let i = 0; i < remDays; i++) remSum += LIKE_30DAY_SCHEDULE[i];
+        const mult = getProductPhotoMultiplier(p && p.id, photoIdx);
+        growth = Math.round((fullCycles * cycleSum + remSum) * mult);
+      }
+
+      const autoTotal = baseLikes + growth;
+      const cappedAuto = cfg.maxCap > 0 ? Math.min(cfg.maxCap, Math.max(baseLikes, autoTotal)) : autoTotal;
+      return cappedAuto + userLikes;
+    }
+
+    function syncLikeGrowthForm() {
+      const cfg = getLikeGrowthConfig();
+      const enEl = document.getElementById("likeGrowthEnabledInput");
+      const stEl = document.getElementById("likeGrowthStartInput");
+      const capEl = document.getElementById("likeGrowthCapInput");
+      if (enEl) enEl.checked = cfg.enabled;
+      if (stEl) stEl.value = cfg.startDate;
+      if (capEl) capEl.value = String(cfg.maxCap);
+    }
+
+    function resetLikeGrowthStartToday() {
+      const now = new Date();
+      const todayStr =
+        now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+        String(now.getDate()).padStart(2, "0");
+      const stEl = document.getElementById("likeGrowthStartInput");
+      if (stEl) stEl.value = todayStr;
+    }
+
+    function saveLikeGrowthSettings() {
+      const enEl = document.getElementById("likeGrowthEnabledInput");
+      const stEl = document.getElementById("likeGrowthStartInput");
+      const capEl = document.getElementById("likeGrowthCapInput");
+      const capVal = parseInt(capEl && capEl.value ? capEl.value : "1000", 10);
+      settings.likeGrowth = {
+        enabled: !!(enEl && enEl.checked),
+        startDate: (stEl && stEl.value) ? stEl.value : "2027-01-03",
+        maxCap: Number.isFinite(capVal) && capVal >= 0 ? capVal : 1000
+      };
+      saveSettingsToDB().then(() => {
+        renderMainView();
+        if (getGhConfig().token) {
+          syncCatalogToGitHub("Update 30-day like growth rule", true);
+        } else {
+          alert("✅ 30-Day Like Growth Rule save ho gaya!");
+        }
       });
     }
 
@@ -2768,7 +2923,7 @@
               ${isHidden ? `<div class="hidden-badge-overlay">🙈 HIDDEN</div>` : ""}
               ${isOos ? `<div class="oos-badge-overlay">OUT OF STOCK</div>` : ""}
               ${p.video ? `<a class="video-badge" href="${p.video}" target="_blank">▶ Live Video</a>` : ""}
-              <button class="like-badge" onclick="likeProduct(${p.id})">❤️ ${p.likes}</button>
+              <button class="like-badge" onclick="likeProduct(${p.id})">❤️ ${computeAutoLikesForProduct(p, idx)}</button>
               ${imgs.length > 1 ? `
                 <button class="slider-arrow prev" onclick="event.stopPropagation(); slideImg(${p.id}, -1)">‹</button>
                 <button class="slider-arrow next" onclick="event.stopPropagation(); slideImg(${p.id}, 1)">›</button>
@@ -2985,7 +3140,7 @@
     function likeProduct(id) {
       const p = products.find(x => x.id === id);
       if (p) {
-        p.likes += 1;
+        p.userLikes = (Number(p.userLikes) || 0) + 1;
         saveProductsToDB();
         trackEvent('like_dress', { dress_name: p.name, category: getProductCats(p).join(", ") });
         renderMainView();
@@ -3214,6 +3369,7 @@
       if (settings.logo) {
         document.getElementById("dashLogoPreview").src = settings.logo;
       }
+      syncLikeGrowthForm();
       refreshDashVoicePreview();
       refreshDashShopPhotosPreview();
       adminManageCat = null;
